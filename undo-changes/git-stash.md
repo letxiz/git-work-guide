@@ -1,0 +1,41 @@
+# Git Stash
+
+## O que é?
+
+O comando `git stash` armazena temporariamente alterações locais sem commitá-las.
+
+---
+
+## Sintaxe
+
+```bash
+git stash
+```
+
+---
+
+## Exemplo
+
+```bash
+git stash
+git stash pop
+```
+
+Saída:
+
+```text
+Saved working directory and index state WIP on main: 1a2b3c4 Adiciona documentação inicial
+```
+
+---
+
+## Quando usar?
+
+- Para salvar alterações temporárias e limpar o ambiente de trabalho.
+- Ao precisar trocar de branch rapidamente.
+
+---
+
+## Dica
+
+Use `git stash pop` para reaplicar as alterações mais recentes depois.

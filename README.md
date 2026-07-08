@@ -1,0 +1,78 @@
+# Git Work Guide
+
+Um guia prático para consultas rápidas sobre comandos e fluxos de trabalho com Git.
+
+O Git Work Guide organiza comandos, exemplos e boas práticas por tema, com o objetivo de facilitar o uso do Git no dia a dia de desenvolvimento.
+
+## Comece aqui
+
+Se você está começando, siga este caminho:
+
+1. Configure o Git: [getting-started/installation.md](getting-started/installation.md), [getting-started/git-config.md](getting-started/git-config.md) e [getting-started/ssh.md](getting-started/ssh.md).
+2. Aprenda os comandos básicos: [daily-commands/git-status.md](daily-commands/git-status.md), [daily-commands/git-add.md](daily-commands/git-add.md), [daily-commands/git-commit.md](daily-commands/git-commit.md) e [daily-commands/git-push.md](daily-commands/git-push.md).
+3. Trabalhe com branches e commits: [branches/create-branch.md](branches/create-branch.md), [branches/switch-branch.md](branches/switch-branch.md) e [commits/conventional-commits.md](commits/conventional-commits.md).
+4. Consulte a seção de solução de problemas quando necessário: [troubleshooting/README.md](troubleshooting/README.md).
+
+## Objetivo
+
+Fornecer uma referência simples, organizada e de fácil consulta para operações comuns com Git, incluindo configuração inicial, branches, commits, histórico, recuperação de alterações e resolução de problemas.
+
+## Estrutura do projeto
+
+```text
+git-work-guide/
+├── getting-started/
+├── daily-commands/
+├── branches/
+├── commits/
+├── history/
+├── undo-changes/
+├── collaboration/
+├── troubleshooting/
+├── cheatsheet/
+├── README.md
+└── LICENSE.md
+```
+
+## Navegação rápida
+
+- [getting-started](getting-started/installation.md): instalação, configuração inicial, SSH e aliases.
+- [daily-commands](daily-commands/git-status.md): comandos usados no fluxo diário.
+- [branches](branches/create-branch.md): criação, troca, merge, rebase e remoção de branches.
+- [commits](commits/conventional-commits.md): boas práticas de commits e convenções como feat, fix e docs.
+- [history](history/git-log.md): log, show, diff, blame e reflog.
+- [undo-changes](undo-changes/git-restore.md): restore, reset, revert e stash.
+- [collaboration](collaboration/branch-workflow.md): fluxos de trabalho em equipe e pull requests.
+- [troubleshooting](troubleshooting/README.md): soluções para conflitos, branches perdidas e problemas comuns.
+- [cheatsheet](cheatsheet/README.md): referência rápida com os principais comandos.
+
+## Fluxo recomendado
+
+1. Verifique o estado do repositório com [daily-commands/git-status.md](daily-commands/git-status.md).
+2. Adicione as alterações com [daily-commands/git-add.md](daily-commands/git-add.md).
+3. Crie um commit com [daily-commands/git-commit.md](daily-commands/git-commit.md).
+4. Envie as alterações com [daily-commands/git-push.md](daily-commands/git-push.md).
+5. Se necessário, consulte [troubleshooting/README.md](troubleshooting/README.md).
+
+## Como usar
+
+1. Clone o repositório:
+
+```bash
+git clone https://github.com/SEU-USUARIO/git-work-guide.git
+```
+
+2. Acesse a pasta correspondente ao assunto que você deseja consultar.
+3. Leia os exemplos e aplique os comandos no seu fluxo de trabalho.
+
+## Público-alvo
+
+Este projeto é destinado a desenvolvedores iniciantes, estudantes, equipes de desenvolvimento e qualquer pessoa que utilize Git no dia a dia.
+
+## Contribuições
+
+Contribuições são bem-vindas. Caso encontre algum erro ou queira adicionar novos exemplos, você pode abrir uma issue ou enviar um pull request.
+
+## Licença
+
+Este projeto está licenciado sob a MIT License. Consulte o arquivo [LICENSE.md](LICENSE.md) para mais informações.
