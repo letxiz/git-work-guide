@@ -1,7 +1,5 @@
 # Installation
 
-## Assunto
-
 Tudo sobre instalação do Git.
 
 ## Conteúdo

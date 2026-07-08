@@ -1,8 +1,6 @@
 # Git Config
 
-## Assunto
-
-Provavelmente o arquivo mais importante da seção de configuração inicial.
+Configuração inicial do Git para nome, e-mail e preferências do ambiente.
 
 ## Conteúdo
 

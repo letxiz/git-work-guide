@@ -1,7 +1,5 @@
 # SSH
 
-## Assunto
-
 Como conectar ao GitHub usando SSH.
 
 ## Conteúdo

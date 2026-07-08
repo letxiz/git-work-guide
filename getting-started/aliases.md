@@ -1,7 +1,5 @@
 # Aliases
 
-## Assunto
-
 Atalhos úteis para comandos do Git.
 
 ## Conteúdo
