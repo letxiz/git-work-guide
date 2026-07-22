@@ -10,7 +10,7 @@ Se você está começando, siga este caminho:
 
 1. Configure o Git: [getting-started/installation.md](getting-started/installation.md), [getting-started/git-config.md](getting-started/git-config.md) e [getting-started/ssh.md](getting-started/ssh.md).
 2. Aprenda os comandos básicos: [daily-commands/git-status.md](daily-commands/git-status.md), [daily-commands/git-add.md](daily-commands/git-add.md), [daily-commands/git-commit.md](daily-commands/git-commit.md) e [daily-commands/git-push.md](daily-commands/git-push.md).
-3. Trabalhe com branches e commits: [branches/create-branch.md](branches/create-branch.md), [branches/switch-branch.md](branches/switch-branch.md) e [commits/conventional-commits.md](commits/conventional-commits.md).
+3. Trabalhe com branches e commits: [branch-management/create-branch.md](branch-management/create-branch.md), [branch-management/switch-branch.md](branch-management/switch-branch.md) e [commits/conventional-commits.md](commits/conventional-commits.md).
 4. Consulte a seção de solução de problemas quando necessário: [troubleshooting/README.md](troubleshooting/README.md).
 
 ## Objetivo
@@ -23,7 +23,7 @@ Fornecer uma referência simples, organizada e de fácil consulta para operaçõ
 git-work-guide/
 ├── getting-started/
 ├── daily-commands/
-├── branches/
+├── branch-management/
 ├── commits/
 ├── history/
 ├── undo-changes/
@@ -38,7 +38,7 @@ git-work-guide/
 
 - [getting-started](getting-started/installation.md): instalação, configuração inicial, SSH e aliases.
 - [daily-commands](daily-commands/git-status.md): comandos usados no fluxo diário.
-- [branches](branches/create-branch.md): criação, troca, merge, rebase e remoção de branches.
+- [branch-management](branch-management/README.md): criação, troca, listagem, sincronização, comparação e remoção de branches.
 - [commits](commits/conventional-commits.md): boas práticas de commits e convenções como feat, fix e docs.
 - [history](history/git-log.md): log, show, diff, blame e reflog.
 - [undo-changes](undo-changes/git-restore.md): restore, reset, revert e stash.

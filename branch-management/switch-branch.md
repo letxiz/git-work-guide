@@ -1,10 +1,6 @@
-# Git Switch
-
-## O que é?
+# Como trocar de branch?
 
 O comando `git switch` troca a branch atual para outra existente.
-
----
 
 ## Sintaxe
 
@@ -12,28 +8,16 @@ O comando `git switch` troca a branch atual para outra existente.
 git switch <nome-da-branch>
 ```
 
----
-
 ## Exemplo
 
 ```bash
 git switch feature/nova-funcionalidade
 ```
 
-Saída:
-
-```text
-Switched to branch 'feature/nova-funcionalidade'
-```
-
----
-
-## Quando usar?
+## Quando usar
 
 - Para começar a trabalhar em uma branch diferente.
 - Para alternar entre branches de forma clara.
-
----
 
 ## Dica
 

@@ -1,10 +1,6 @@
-# Git Merge
-
-## O que é?
+# Como fazer merge?
 
 O comando `git merge` integra as alterações de uma branch em outra.
-
----
 
 ## Sintaxe
 
@@ -12,29 +8,16 @@ O comando `git merge` integra as alterações de uma branch em outra.
 git merge <nome-da-branch>
 ```
 
----
-
 ## Exemplo
 
 ```bash
 git merge feature/nova-funcionalidade
 ```
 
-Saída:
-
-```text
-Updating 1a2b3c4..5d6e7f8
-Fast-forward
-```
-
----
-
-## Quando usar?
+## Quando usar
 
 - Para unir o conteúdo de uma branch na branch atual.
 - Ao concluir o trabalho em uma feature branch.
-
----
 
 ## Dica
 
