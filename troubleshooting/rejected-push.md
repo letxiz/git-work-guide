@@ -38,9 +38,12 @@ To github.com:usuario/projeto.git
 
 ## Como resolver?
 
-1. Atualize a branch local com `git pull` ou `git fetch`.
-2. Resolva conflitos, se houver.
-3. Envie novamente com `git push`.
+1. Confirme a branch atual com `git status`.
+2. Busque as atualizações com `git fetch origin` e inspecione o histórico remoto.
+3. Integre a branch remota correspondente com `git merge origin/<branch>` ou, seguindo o fluxo da equipe, use `git rebase origin/<branch>`.
+4. Resolva conflitos, se houver, e envie novamente com `git push`.
+
+`git fetch` apenas busca as atualizações; ele não integra os commits à branch local. Outras causas de rejeição, como permissões ou proteção de branch, exigem verificar a mensagem do servidor.
 
 ---
 

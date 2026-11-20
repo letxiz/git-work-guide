@@ -40,7 +40,8 @@ CONFLICT (content): Merge conflict in arquivo.txt
 1. Abra os arquivos com conflito.
 2. Ajuste manualmente as mudanças.
 3. Marque os arquivos com `git add`.
-4. Continue o processo com `git stash drop` ou `git commit`.
+4. Confira o resultado com `git status` e `git diff --staged`. Faça um commit quando estiver pronto.
+5. Se o `git stash pop` causou conflito, o stash é mantido. Depois de conferir que recuperou tudo, use `git stash list` e remova a entrada correta com `git stash drop stash@{0}` (substitua o índice se necessário).
 
 ---
 

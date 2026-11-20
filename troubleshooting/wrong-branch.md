@@ -38,8 +38,9 @@ Switched to branch 'main'
 ## Como resolver?
 
 1. Verifique a branch atual com `git status`.
-2. Troque para a branch correta com `git switch`.
-3. Confirme novamente com `git status`.
+2. Se as alterações ainda não foram commitadas, tente trocar com `git switch <branch>`. O Git pode levar as alterações junto ou impedir a troca para protegê-las; nesse caso, considere `git stash push -u` antes de trocar e reaplique com `git stash pop`.
+3. Se já criou um commit, identifique-o com `git log --oneline`, troque para a branch correta e use `git cherry-pick <commit>`. Isso copia o commit; confira o histórico antes de removê-lo da branch original.
+4. Confirme o resultado com `git status` e `git log --oneline`.
 
 ---
 

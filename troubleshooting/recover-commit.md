@@ -39,10 +39,10 @@ Saída:
 
 1. Use `git reflog` para encontrar o commit desejado.
 2. Veja o identificador do commit.
-3. Restaure o commit com `git checkout <commit>` ou `git switch -c <branch> <commit>`.
+3. Crie uma branch apontando para o commit com `git switch -c <branch> <commit>`. Se quiser apenas aplicar o commit à branch atual, avalie `git cherry-pick <commit>`.
 
 ---
 
 ## Dica
 
-O reflog é uma ferramenta importante para recuperar referências locais.
+O reflog registra movimentos locais por tempo limitado. Ele pode não conter um commit que nunca existiu neste clone.

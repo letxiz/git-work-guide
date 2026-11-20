@@ -36,13 +36,13 @@ git-work-guide/
 
 ## Navegação rápida
 
-- [getting-started](getting-started/installation.md): instalação, configuração inicial, SSH e aliases.
+- [getting-started](getting-started/README.md): instalação, configuração inicial, SSH e aliases.
 - [daily-commands](daily-commands/git-status.md): comandos usados no fluxo diário.
 - [branch-management](branch-management/README.md): criação, troca, listagem, sincronização, comparação e remoção de branches.
-- [commits](commits/conventional-commits.md): boas práticas de commits e convenções como feat, fix e docs.
+- [commits](commits/README.md): boas práticas de commits e convenções como feat, fix e docs.
 - [history](history/git-log.md): log, show, diff, blame e reflog.
 - [undo-changes](undo-changes/git-restore.md): restore, reset, revert e stash.
-- [collaboration](collaboration/branch-workflow.md): fluxos de trabalho em equipe e pull requests.
+- [collaboration](collaboration/README.md): fluxos de trabalho em equipe e pull requests.
 - [troubleshooting](troubleshooting/README.md): soluções para conflitos, branches perdidas e problemas comuns.
 - [cheatsheet](cheatsheet/README.md): referência rápida com os principais comandos.
 
@@ -59,10 +59,10 @@ git-work-guide/
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/SEU-USUARIO/git-work-guide.git
+git clone https://github.com/letxiz/git-work-guide.git
 ```
 
-2. Acesse a pasta correspondente ao assunto que você deseja consultar.
+2. Entre na pasta com `cd git-work-guide` e acesse o assunto que deseja consultar.
 3. Leia os exemplos e aplique os comandos no seu fluxo de trabalho.
 
 ## Público-alvo

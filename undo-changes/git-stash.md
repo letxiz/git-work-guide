@@ -38,4 +38,4 @@ Saved working directory and index state WIP on main: 1a2b3c4 Adiciona documenta�
 
 ## Dica
 
-Use `git stash pop` para reaplicar as alterações mais recentes depois.
+Use `git stash pop` para reaplicar as alterações mais recentes depois. Por padrão, arquivos não rastreados não são incluídos; use `git stash push -u` para incluí-los. Arquivos ignorados continuam de fora.

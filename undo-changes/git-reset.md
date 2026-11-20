@@ -39,4 +39,4 @@ No output
 
 ## Dica
 
-`--soft` mantém as alterações no índice, `--mixed` as mantém no working directory e `--hard` as descarta permanentemente.
+`--soft` mantém as alterações no índice; `--mixed` as mantém na pasta de trabalho. `--hard` descarta alterações rastreadas no índice e na pasta de trabalho, inclusive alterações que não foram commitadas. Evite reescrever commits compartilhados; nesses casos, considere `git revert`.

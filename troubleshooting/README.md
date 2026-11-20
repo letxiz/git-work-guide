@@ -19,6 +19,9 @@ Esta seção reúne soluções para problemas comuns que podem surgir durante o 
 - [Rejected push](rejected-push.md)
 - [Force push](force-push.md)
 - [Stash conflicts](stash-conflicts.md)
+- [Authentication errors](authentication-errors.md)
+- [Permissions errors](permissions-errors.md)
+- [Remote repository](remote-repository.md)
 - [Common errors](common-errors.md)
 
 ---

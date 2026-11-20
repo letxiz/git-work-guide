@@ -19,6 +19,4 @@ Verificar instalação:
 git --version
 ```
 
-- Instalação no Windows
-- Instalação no Linux
-- Instalação no macOS
+Siga as instruções da página correspondente ao seu sistema operacional e execute o comando em um novo terminal.

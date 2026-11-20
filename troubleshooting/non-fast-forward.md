@@ -2,47 +2,33 @@
 
 ## O que é?
 
-Esse erro acontece quando o Git não consegue fazer um pull ou merge automaticamente porque a história foi alterada.
-
----
-
-## Sintaxe
-
-```bash
-git pull
-```
+Uma rejeição non-fast-forward pode ocorrer quando a branch remota tem commits que ainda não estão na branch local. O Git impede o push para evitar que esses commits sejam removidos da referência remota.
 
 ---
 
 ## Exemplo
 
 ```bash
-git pull origin main
+git push origin main
 ```
 
 Saída:
 
 ```text
-error: Your local changes to the following files would be overwritten by merge.
+! [rejected] main -> main (non-fast-forward)
 ```
-
----
-
-## Quando usar?
-
-- Quando há divergência entre a branch local e a remota.
-- Ao realizar `git pull` em uma branch que teve histórico alterado.
 
 ---
 
 ## Como resolver?
 
-1. Salve ou descarte alterações locais com `git stash` ou `git restore`.
-2. Atualize o repositório com `git pull` novamente.
-3. Resolva conflitos, se houver.
+1. Confira a branch atual com `git status` e busque as atualizações com `git fetch origin`.
+2. Inspecione as diferenças com `git log --oneline --graph --all`.
+3. Integre a branch remota correspondente com `git merge origin/<branch>` ou use `git rebase origin/<branch>`, conforme o fluxo da equipe.
+4. Resolva eventuais conflitos e tente novamente o `git push`.
 
 ---
 
 ## Dica
 
-Em muitos casos, `git pull --rebase` pode ser uma alternativa mais limpa.
+Uma mensagem dizendo que alterações locais seriam sobrescritas indica outro problema: preserve essas alterações antes de trocar de branch ou integrar mudanças. Consulte [Git Stash](../undo-changes/git-stash.md).

@@ -40,7 +40,7 @@ git reset --mixed HEAD~1
 git reset --hard HEAD~1
 ```
 
-- Remove completamente as alterações do último commit.
+- Move a branch e descarta alterações rastreadas no índice e na pasta de trabalho, inclusive alterações não commitadas.
 
 ---
 
@@ -58,7 +58,7 @@ git reset --soft HEAD~1
 git reset --mixed HEAD~1
 ```
 
-### 3. Remover completamente o último commit e suas alterações
+### 3. Descartar o último commit e alterações locais rastreadas
 
 ```bash
 git reset --hard HEAD~1

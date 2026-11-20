@@ -4,8 +4,7 @@ Esta seção reúne os primeiros passos para configurar o Git e preparar o ambie
 
 ## Conteúdo
 
-- Instalação do Git
-- Configuração inicial
-- Autenticação
-- Chaves SSH
-- Aliases
+- [Instalação do Git](installation.md)
+- [Configuração inicial](git-config.md)
+- [Chaves SSH e autenticação no GitHub](ssh.md)
+- [Aliases](aliases.md)

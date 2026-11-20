@@ -54,4 +54,4 @@ git commit -m "chore: atualiza dependências"
 
 ## Dica
 
-Use mensagens curtas, objetivas e em infinitivo, quando possível.
+Use mensagens curtas, objetivas e consistentes com o padrão adotado pela equipe.
