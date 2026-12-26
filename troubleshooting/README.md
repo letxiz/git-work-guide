@@ -14,6 +14,7 @@ Esta seção reúne soluções para problemas comuns que podem surgir durante o 
 - [Recover branch](recover-branch.md)
 - [Detached head](detached-head.md)
 - [Non fast-forward](non-fast-forward.md)
+- [Pull com branches divergentes](../daily-commands/git-pull.md#erro-comum-branches-divergentes)
 - [Undo merge](undo-merge.md)
 - [Undo push](undo-push.md)
 - [Rejected push](rejected-push.md)

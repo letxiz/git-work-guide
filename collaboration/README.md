@@ -20,6 +20,7 @@ Esta seção reúne boas práticas para trabalhar com Git em equipe, com foco em
 
 - [Branch Workflow](branch-workflow.md)
 - [Pull Requests](pull-requests.md)
+- [Contribuir com um fork](forks.md)
 
 ---
 

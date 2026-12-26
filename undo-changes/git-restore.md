@@ -23,7 +23,7 @@ git restore README.md
 Saída:
 
 ```text
-No output
+(nenhuma saída)
 ```
 
 ---
