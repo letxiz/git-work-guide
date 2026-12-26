@@ -1,49 +1,59 @@
 # Cheatsheet
 
-## O que é?
+Referência rápida: encontre o que você quer fazer e copie o comando.
 
-Esta seção reúne os principais comandos do Git em uma referência rápida para consulta diária.
+## Começar
 
----
+| Quero... | Comando |
+| --- | --- |
+| Iniciar um repositório | `git init` |
+| Copiar um repositório remoto | `git clone <url>` |
 
-## Comandos principais
+## Salvar e enviar
 
-- `git init`
-- `git clone`
-- `git status`
-- `git add`
-- `git commit`
-- `git push`
-- `git pull`
-- `git fetch`
-- `git branch`
-- `git switch`
-- `git merge`
-- `git rebase`
-- `git log`
-- `git diff`
-- `git restore`
-- `git reset`
-- `git revert`
-- `git stash`
+| Quero... | Comando |
+| --- | --- |
+| Ver o que mudou | `git status` |
+| Preparar um arquivo | `git add <arquivo>` |
+| Criar um commit | `git commit -m "mensagem"` |
+| Corrigir o último commit, ainda não enviado | `git commit --amend` |
+| Enviar uma branch pela primeira vez | `git push -u origin <branch>` |
+| Enviar novos commits | `git push` |
 
----
+## Atualizar
 
-## Conteúdo
+| Quero... | Comando |
+| --- | --- |
+| Buscar novidades sem integrá-las | `git fetch` |
+| Buscar e integrar novidades | `git pull` |
 
-- [Basic Commands](basic-commands.md)
-- [Branch Commands](branch-commands.md)
+## Branches
 
----
+| Quero... | Comando |
+| --- | --- |
+| Listar as branches locais | `git branch` |
+| Trocar de branch | `git switch <branch>` |
+| Criar uma branch e entrar nela | `git switch -c <branch>` |
+| Integrar outra branch na atual | `git merge <branch>` |
+| Reaplicar meus commits sobre a main | `git rebase main` |
+| Apagar uma branch já integrada | `git branch -d <branch>` |
 
-## Quando usar?
+## Investigar
 
-- Para lembrar rapidamente da sintaxe de um comando.
-- Para consultas rápidas no dia a dia.
-- Como referência inicial para quem está começando.
+| Quero... | Comando |
+| --- | --- |
+| Ver o histórico resumido | `git log --oneline --graph` |
+| Ver alterações fora do staging | `git diff` |
+| Ver alterações no staging | `git diff --staged` |
+| Encontrar commits perdidos | `git reflog` |
 
----
+## Desfazer
 
-## Dica
-
-Mantenha esta página como um resumo rápido e consulte os demais arquivos para detalhes completos.
+| Quero... | Comando |
+| --- | --- |
+| Descartar alterações em um arquivo (não dá para recuperar) | `git restore <arquivo>` |
+| Tirar um arquivo do staging | `git restore --staged <arquivo>` |
+| Guardar alterações para depois | `git stash` |
+| Recuperar as alterações guardadas | `git stash pop` |
+| Desfazer o último commit, mantendo as alterações | `git reset --soft HEAD~1` |
+| Desfazer um commit já enviado | `git revert <commit>` |

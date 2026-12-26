@@ -8,7 +8,7 @@ O Git Work Guide organiza comandos, exemplos e boas práticas por tema, com o ob
 
 Se você está começando, siga este caminho:
 
-1. Configure o Git: [getting-started/installation.md](getting-started/installation.md), [getting-started/git-config.md](getting-started/git-config.md) e [getting-started/ssh.md](getting-started/ssh.md).
+1. Configure o Git: [getting-started/installation.md](getting-started/installation.md), [getting-started/git-config.md](getting-started/git-config.md), [getting-started/ssh.md](getting-started/ssh.md) e [getting-started/gitignore.md](getting-started/gitignore.md).
 2. Aprenda os comandos básicos: [daily-commands/git-status.md](daily-commands/git-status.md), [daily-commands/git-add.md](daily-commands/git-add.md), [daily-commands/git-commit.md](daily-commands/git-commit.md) e [daily-commands/git-push.md](daily-commands/git-push.md).
 3. Trabalhe com branches e commits: [branch-management/create-branch.md](branch-management/create-branch.md), [branch-management/switch-branch.md](branch-management/switch-branch.md) e [commits/conventional-commits.md](commits/conventional-commits.md).
 4. Consulte a seção de solução de problemas quando necessário: [troubleshooting/README.md](troubleshooting/README.md).
@@ -36,12 +36,12 @@ git-work-guide/
 
 ## Navegação rápida
 
-- [getting-started](getting-started/README.md): instalação, configuração inicial, SSH e aliases.
-- [daily-commands](daily-commands/git-status.md): comandos usados no fluxo diário.
+- [getting-started](getting-started/README.md): instalação, configuração inicial, SSH, .gitignore e aliases.
+- [daily-commands](daily-commands/README.md): comandos usados no fluxo diário.
 - [branch-management](branch-management/README.md): criação, troca, listagem, sincronização, comparação e remoção de branches.
-- [commits](commits/README.md): boas práticas de commits e convenções como feat, fix e docs.
-- [history](history/git-log.md): log, show, diff, blame e reflog.
-- [undo-changes](undo-changes/git-restore.md): restore, reset, revert e stash.
+- [commits](commits/README.md): boas práticas, convenções como feat, fix e docs, e correção com amend.
+- [history](history/README.md): log, show, diff, blame e reflog.
+- [undo-changes](undo-changes/README.md): restore, reset, revert e stash.
 - [collaboration](collaboration/README.md): fluxos de trabalho em equipe e pull requests.
 - [troubleshooting](troubleshooting/README.md): soluções para conflitos, branches perdidas e problemas comuns.
 - [cheatsheet](cheatsheet/README.md): referência rápida com os principais comandos.

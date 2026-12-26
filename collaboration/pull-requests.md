@@ -2,35 +2,104 @@
 
 ## O que é?
 
-Pull requests são usados para revisar e validar alterações antes de integrar uma branch ao repositório principal.
+Um pull request (PR) é um pedido para integrar as alterações de uma branch em outra. Ele permite revisar e discutir o código antes do merge.
 
 ---
 
-## Práticas recomendadas
+## Passo a passo
 
-- Descreva claramente o que foi alterado.
-- Inclua contexto, objetivos e possíveis impactos.
-- Solicite revisão de outro desenvolvedor.
-- Resolva comentários antes de fazer o merge.
+### 1. Crie uma branch atualizada
+
+```bash
+git switch main
+git pull origin main
+git switch -c feature/login
+```
+
+### 2. Faça as alterações e o commit
+
+```bash
+git add <arquivo>
+git commit -m "feat(auth): adiciona login com Google"
+```
+
+### 3. Envie a branch
+
+```bash
+git push -u origin feature/login
+```
+
+### 4. Abra o PR no GitHub
+
+1. Na página do repositório, clique em **Compare & pull request**. Se o botão não aparecer, abra **Pull requests → New pull request**.
+2. Em **base**, escolha a branch que vai receber as alterações, como `main`.
+3. Em **compare**, escolha a sua branch.
+4. Preencha o título e a descrição e confira os arquivos alterados.
+5. Clique em **Create pull request**. Se ainda não estiver pronto para revisão, crie um **draft**.
+
+### 5. Responda à revisão
+
+Faça as correções na mesma branch. O PR é atualizado a cada push:
+
+```bash
+git add <arquivo>
+git commit -m "fix(auth): trata login cancelado"
+git push
+```
+
+### 6. Atualize a branch, se necessário
+
+Se a `main` avançou ou o PR tem conflitos:
+
+```bash
+git fetch origin
+git merge origin/main
+git push
+```
+
+Consulte [Merge Conflicts](../troubleshooting/merge-conflicts.md) se houver conflitos.
+
+### 7. Limpe depois do merge
+
+```bash
+git switch main
+git pull origin main
+git branch -d feature/login
+```
+
+Se o PR foi integrado com **squash** ou **rebase**, o Git pode dizer que a branch não foi integrada. Confirme no GitHub que o merge foi concluído e que não há commits novos na branch antes de usar `git branch -D feature/login`.
 
 ---
 
-## Exemplo
+## Exemplo de descrição
 
 ```text
 Título: feat(auth): adiciona login com Google
-Descrição: implementa fluxo de autenticação e atualiza documentação
+
+O que mudou
+- Adiciona o botão "Entrar com Google"
+- Trata o cancelamento do login
+
+Por quê
+- Reduz as etapas do cadastro
+
+Como testar
+1. Abra a página de login
+2. Clique em "Entrar com Google"
+3. Confirme que você volta para a página inicial
 ```
 
 ---
 
-## Quando usar?
+## Boas práticas
 
-- Ao integrar mudanças em branches compartilhadas.
-- Quando a equipe precisa revisar o código antes do merge.
+- Trate de um único assunto por PR.
+- Revise suas próprias alterações antes de pedir revisão.
+- Explique o motivo da mudança e como testá-la.
+- Resolva os comentários antes do merge.
 
 ---
 
 ## Dica
 
-Um pull request bem descrito facilita muito a análise e acelera a aprovação.
+Não tem permissão para enviar branches ao repositório? Veja [como contribuir com um fork](forks.md).

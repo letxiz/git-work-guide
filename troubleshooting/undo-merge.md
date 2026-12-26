@@ -2,47 +2,64 @@
 
 ## O que é?
 
-Esse procedimento permite desfazer um merge que foi feito por engano.
+A forma de desfazer um merge depende de ele ter sido concluído e enviado para o remoto.
+
+| Situação | Comando |
+| --- | --- |
+| O merge ainda está em andamento | `git merge --abort` |
+| O merge foi concluído, mas não enviado | `git reset --merge ORIG_HEAD` |
+| O merge já foi enviado | `git revert -m 1 <commit-do-merge>` |
 
 ---
 
-## Sintaxe
+## 1. Merge em andamento
+
+Confirme com `git status` que há um merge em andamento e cancele:
 
 ```bash
 git merge --abort
 ```
 
+Se havia alterações não commitadas antes do merge, o Git pode não conseguir restaurá-las completamente.
+
 ---
 
-## Exemplo
+## 2. Merge concluído, mas não enviado
+
+Logo após o merge, `ORIG_HEAD` aponta para onde a branch estava antes dele. Confira:
 
 ```bash
-git merge --abort
+git log --oneline -1 ORIG_HEAD
 ```
 
-Saída:
+Se for o commit esperado, volte para ele:
 
-```text
-No output
+```bash
+git reset --merge ORIG_HEAD
 ```
+
+Outros comandos, como `reset` e `rebase`, também alteram o `ORIG_HEAD`. Se ele não apontar para o commit certo, encontre-o com [git reflog](../history/git-reflog.md) e use o hash no lugar de `ORIG_HEAD`.
+
+Commits feitos depois do merge também saem da branch.
 
 ---
 
-## Quando usar?
+## 3. Merge já enviado
 
-- Quando um merge foi iniciado, mas ainda não foi concluído.
-- Quando você quer cancelar a operação de merge.
+Encontre o commit de merge e crie um commit que desfaz suas alterações:
 
----
+```bash
+git log --oneline --merges -5
+git revert -m 1 <commit-do-merge>
+git push
+```
 
-## Como resolver?
+O `-m 1` mantém o lado do primeiro pai, normalmente a branch que recebeu o merge. Confira os pais com `git show <commit-do-merge>`.
 
-1. Use `git status` para confirmar que o repositório está em estado de merge.
-2. Execute `git merge --abort` para cancelar a operação.
-3. Verifique se o repositório voltou ao estado anterior.
+Se o merge foi fast-forward, não existe commit de merge. Nesse caso, reverta os commits com `git revert <commit>`, sem `-m`.
 
 ---
 
 ## Dica
 
-Esse comando é útil quando o merge ainda não foi finalizado. Alterações locais anteriores podem dificultar a recuperação; confira o estado com cuidado. Se o merge já foi commitado e compartilhado, avalie `git revert -m 1 <commit-do-merge>` após confirmar qual é o primeiro pai.
+Depois de reverter um merge, integrar a mesma branch novamente não traz de volta as alterações revertidas. Para recuperá-las, reverta o commit de reversão com `git revert <commit-da-reversao>`.

@@ -30,7 +30,7 @@ git add .
 Saída:
 
 ```text
-No output
+(nenhuma saída)
 ```
 
 ---

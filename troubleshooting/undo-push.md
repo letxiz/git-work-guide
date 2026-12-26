@@ -23,7 +23,7 @@ git revert HEAD
 Saída:
 
 ```text
-[main 6f7g8h9] Revert "Adiciona documentação inicial"
+[main 6f7a8b9] Revert "Adiciona documentação inicial"
 ```
 
 ---
