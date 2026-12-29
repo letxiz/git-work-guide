@@ -1,48 +1,52 @@
-# Detached Head
+# Detached HEAD
+
+Nos comandos desta página, troque `a1b2c3d` pelo código do seu commit.
 
 ## O que é?
 
-O estado de detached head acontece quando o Git aponta para um commit específico, e não para uma branch.
+O estado de detached HEAD acontece quando você está em um commit específico, e não em uma branch. Isso é comum ao abrir um commit antigo ou uma tag.
 
----
-
-## Sintaxe
-
-```bash
-git switch <branch>
-```
-
----
-
-## Exemplo
-
-```bash
-git switch main
-```
-
-Saída:
+O `git status` mostra algo assim:
 
 ```text
-Switched to branch 'main'
+HEAD detached at 1a2b3c4
 ```
 
----
-
-## Quando usar?
-
-- Quando você acessou um commit diretamente para inspecionar o estado do projeto.
-- Quando o repositório ficou em um ponto não associado a uma branch.
+Não é um erro. O cuidado é que commits criados nesse estado não pertencem a nenhuma branch e podem se perder.
 
 ---
 
 ## Como resolver?
 
-1. Verifique o estado atual com `git status`.
-2. Volte para a branch desejada com `git switch`.
-3. Se necessário, crie uma nova branch a partir do commit atual.
+### Só estava olhando
+
+Volte para a sua branch:
+
+```bash
+git switch main
+```
+
+### Fiz alterações ou commits e quero mantê-los
+
+Crie uma branch **antes de sair**:
+
+```bash
+git switch -c feature/minha-alteracao
+```
+
+A nova branch inclui os commits feitos nesse estado. Alterações ainda não commitadas continuam na pasta de trabalho.
+
+### Já saí e perdi os commits
+
+Encontre o commit e crie uma branch a partir dele:
+
+```bash
+git reflog
+git switch -c feature/recuperada a1b2c3d
+```
 
 ---
 
 ## Dica
 
-Se você quiser preservar o trabalho feito nesse estado, crie uma nova branch antes de sair dele.
+Para visitar um commit antigo de propósito, use `git switch --detach a1b2c3d`.

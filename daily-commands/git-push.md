@@ -1,31 +1,50 @@
 # Git Push
 
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
+
 ## O que é?
 
-O comando `git push` envia os commits locais para um repositório remoto.
+O comando `git push` envia para o GitHub, ou outro remoto, as versões que você salvou no seu computador.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git push <remoto> <branch>
+git push origin feature/login
 ```
 
 ---
 
-## Exemplo
+## Primeiro push de uma branch
 
 ```bash
-git push origin main
+git push -u origin feature/login
 ```
 
 Saída:
 
 ```text
 To github.com:usuario/projeto.git
-   1a2b3c4..5d6e7f8 -> main
+ * [new branch]      feature/login -> feature/login
+branch 'feature/login' set up to track 'origin/feature/login'.
 ```
+
+A opção `-u` associa a branch local à remota. Depois disso, basta usar:
+
+```bash
+git push
+```
+
+---
+
+## Erro comum: branch sem upstream
+
+```text
+fatal: The current branch feature/login has no upstream branch.
+```
+
+Significa que a branch ainda não está associada a uma branch remota. Execute `git push -u origin feature/login`, usando o nome da sua branch.
 
 ---
 
@@ -38,4 +57,4 @@ To github.com:usuario/projeto.git
 
 ## Dica
 
-Antes de fazer push, confirme se a branch correta está ativa.
+Antes de fazer push, confirme a branch ativa com `git status`. Se o envio for recusado, consulte [Push rejeitado](../troubleshooting/rejected-push.md).

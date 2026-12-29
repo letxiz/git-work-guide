@@ -17,9 +17,20 @@ Esta seção reúne boas práticas e conceitos relacionados à criação e ao ge
 
 ---
 
+## Exemplo
+
+| Evite | Prefira | Por quê |
+| --- | --- | --- |
+| `ajustes` | `fix: corrige cálculo do frete` | Diz o que foi corrigido |
+| `atualiza arquivos` | `docs: explica como instalar o projeto` | Mostra o objetivo da mudança |
+| `login e correções` | Dois commits: `feat: adiciona login` e `fix: corrige menu no celular` | Separa mudanças sem relação |
+
+---
+
 ## Conteúdo
 
 - [Conventional Commits](conventional-commits.md)
+- [Corrigir o último commit (amend)](amend.md)
 
 ---
 

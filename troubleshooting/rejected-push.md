@@ -1,52 +1,63 @@
-# Rejected Push
+# Push rejeitado
 
-## O que é?
+## O que aconteceu?
 
-Esse erro acontece quando o push é rejeitado pelo remoto, geralmente por divergência de histórico.
+O GitHub tem versões que você ainda não tem no seu computador. O Git recusou o envio para não apagar o trabalho que está lá. Nada do que você fez foi perdido.
 
----
-
-## Sintaxe
-
-```bash
-git push origin main
-```
-
----
-
-## Exemplo
-
-```bash
-git push origin main
-```
-
-Saída:
+A mensagem é parecida com esta:
 
 ```text
-To github.com:usuario/projeto.git
- ! [rejected]        main -> main (non-fast-forward)
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/usuario/projeto.git'
 ```
 
----
-
-## Quando usar?
-
-- Quando o remote contém commits que a sua branch local ainda não possui.
-- Quando houve alterações simultâneas no repositório remoto.
+No lugar de `fetch first`, pode aparecer `non-fast-forward`. A solução é a mesma.
 
 ---
 
 ## Como resolver?
 
-1. Confirme a branch atual com `git status`.
-2. Busque as atualizações com `git fetch origin` e inspecione o histórico remoto.
-3. Integre a branch remota correspondente com `git merge origin/<branch>` ou, seguindo o fluxo da equipe, use `git rebase origin/<branch>`.
-4. Resolva conflitos, se houver, e envie novamente com `git push`.
+### 1. Veja se está tudo salvo
 
-`git fetch` apenas busca as atualizações; ele não integra os commits à branch local. Outras causas de rejeição, como permissões ou proteção de branch, exigem verificar a mensagem do servidor.
+```bash
+git status
+```
+
+Se houver mudanças sem commit, faça o commit delas antes de continuar.
+
+### 2. Receba o que está no GitHub e junte com o seu
+
+```bash
+git pull --no-rebase --no-edit
+```
+
+O `--no-rebase` junta os dois trabalhos em um commit novo. O `--no-edit` aceita a mensagem pronta, sem abrir um editor.
+
+Se aparecer `CONFLICT`, duas pessoas mudaram o mesmo trecho. Siga [Conflitos de merge](merge-conflicts.md) e volte para cá.
+
+Se aparecer `There is no tracking information`, diga de onde receber. Troque `feature/login` pelo nome da sua branch:
+
+```bash
+git pull --no-rebase --no-edit origin feature/login
+```
+
+### 3. Envie de novo
+
+```bash
+git push
+```
 
 ---
 
-## Dica
+## O que não fazer
 
-Em alguns casos, `git pull --rebase` pode ajudar a manter um histórico mais limpo.
+Não use `git push --force` para "passar por cima" do erro. Ele pode apagar do GitHub o trabalho de outras pessoas.
+
+Acabou de fazer um [rebase](../branch-management/rebase.md) ou um [amend](../commits/amend.md) de propósito, em uma branch só sua? Esse é outro caso: veja [Push forçado](force-push.md).
+
+---
+
+## A mensagem é outra?
+
+- `protected branch`: a equipe não deixa enviar direto para essa branch. Crie outra e abra um [pull request](../collaboration/pull-requests.md).
+- `Permission denied` ou erro `403`: veja [Erros de autenticação](authentication-errors.md).

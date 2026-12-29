@@ -1,36 +1,19 @@
-# Collaboration
+# Trabalho em equipe
 
-## O que é?
+Quando várias pessoas mexem no mesmo projeto, a ideia é simples: cada uma trabalha na sua branch e pede para juntar quando terminar.
 
-Esta seção reúne boas práticas para trabalhar com Git em equipe, com foco em organização, comunicação e segurança das alterações.
+## Por onde começar
 
----
-
-## Tópicos principais
-
-- Trabalhar com branches por tarefa ou feature.
-- Manter commits pequenos e claros.
-- Atualizar a branch local antes de integrar alterações.
-- Revisar mudanças antes de fazer merge.
-- Evitar pushes forçados em branches compartilhadas.
+- [Como a equipe trabalha com branches](branch-workflow.md): o dia a dia, do começo ao fim.
+- [Pull Requests](pull-requests.md): como pedir para juntar o seu trabalho.
+- [Contribuir com um fork](forks.md): como ajudar em um projeto que não é seu.
 
 ---
 
-## Conteúdo
+## Combinados que evitam dor de cabeça
 
-- [Branch Workflow](branch-workflow.md)
-- [Pull Requests](pull-requests.md)
-
----
-
-## Quando usar?
-
-- Ao trabalhar em equipe.
-- Ao integrar mudanças de vários desenvolvedores.
-- Quando a organização do fluxo precisa ser padronizada.
-
----
-
-## Dica
-
-Uma boa comunicação entre a equipe reduz conflitos e melhora a qualidade do histórico do repositório.
+- **Uma branch para cada tarefa.** Fica mais fácil revisar e desfazer.
+- **Commits pequenos.** Cada um com uma mudança e uma mensagem clara.
+- **Receba as novidades todo dia.** Quanto mais tempo sem atualizar, maior a chance de conflito.
+- **Peça para alguém olhar** antes de juntar na `main`.
+- **Não force o envio** em uma branch que outras pessoas usam. Veja [por quê](../troubleshooting/force-push.md).

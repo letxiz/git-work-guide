@@ -9,7 +9,7 @@ As convenções de commits ajudam a deixar o histórico do Git mais legível, pa
 ## Estrutura comum
 
 ```text
-<tipo>(<escopo>): <descrição>
+tipo(escopo): descrição
 ```
 
 Exemplo:

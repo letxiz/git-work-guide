@@ -2,7 +2,7 @@
 
 ## O que é?
 
-O comando `git stash` armazena temporariamente alterações locais sem commitá-las.
+O comando `git stash` guarda suas mudanças em uma "gaveta" e deixa a pasta limpa. É útil quando você precisa trocar de branch, mas ainda não quer salvar uma versão.
 
 ---
 

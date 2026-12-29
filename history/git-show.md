@@ -1,15 +1,17 @@
 # Git Show
 
+Nos comandos desta página, troque `a1b2c3d` pelo código do seu commit.
+
 ## O que é?
 
-O comando `git show` mostra detalhes de um commit específico, incluindo alterações e mensagem.
+O comando `git show` mostra os detalhes de uma versão: quem salvou, quando e o que mudou.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git show <commit>
+git show a1b2c3d
 ```
 
 ---

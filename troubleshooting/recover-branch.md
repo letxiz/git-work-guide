@@ -1,50 +1,62 @@
-# Recover Branch
+# Recuperar branch
 
-## O que é?
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch e `a1b2c3d` pelo código do seu commit.
 
-Esse cenário ocorre quando uma branch foi apagada ou ficou sem referência.
+## O que aconteceu?
 
----
-
-## Sintaxe
-
-```bash
-git reflog
-git switch -c <nome-da-branch> <commit>
-```
+Você apagou uma branch e quer ela de volta. Na maioria das vezes dá: apagar a branch apaga só o nome, e os commits ainda ficam guardados por um tempo.
 
 ---
 
-## Exemplo
+## Acabei de apagar
 
-```bash
-git reflog
-git switch -c feature/recuperada 1a2b3c4
-```
-
-Saída:
+Olhe a mensagem que o Git mostrou:
 
 ```text
-Switched to a new branch 'feature/recuperada'
+Deleted branch feature/login (was a1b2c3d).
+```
+
+O código depois de `was` é o último commit da branch. Crie a branch de novo a partir dele:
+
+```bash
+git branch feature/login a1b2c3d
+git switch feature/login
 ```
 
 ---
 
-## Quando usar?
+## Não tenho mais a mensagem
 
-- Quando uma branch foi removida por engano.
-- Quando você precisa voltar a trabalhar em uma branch antiga.
+O [reflog](../history/git-reflog.md) é o diário do Git: mostra por onde você passou.
+
+```bash
+git reflog
+```
+
+```text
+9f8e7d6 HEAD@{0}: checkout: moving from feature/login to main
+a1b2c3d HEAD@{1}: commit: Cria a tela de login
+```
+
+Procure o último commit feito na branch e copie o código do começo da linha. Aperte **q** para sair e use os dois comandos da parte anterior.
 
 ---
 
-## Como resolver?
+## A branch ainda está no GitHub
 
-1. Localize o commit da branch com `git reflog`.
-2. Crie novamente a branch apontando para esse commit.
-3. Confirme o resultado com `git status`.
+Nesse caso é mais simples:
+
+```bash
+git fetch origin
+git switch feature/login
+```
 
 ---
 
-## Dica
+## Confira
 
-Sempre confirme o commit exato antes de recriar a branch.
+```bash
+git log --oneline -5
+```
+
+Seus commits devem aparecer na lista. Mudanças que nunca viraram commit não voltam por esse caminho.

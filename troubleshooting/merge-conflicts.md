@@ -1,16 +1,8 @@
-# Merge Conflicts
+# Conflitos de merge
 
 ## O que é?
 
-Os conflitos de merge acontecem quando o Git não consegue combinar automaticamente alterações de dois ramos diferentes.
-
----
-
-## Sintaxe
-
-```bash
-git merge <branch>
-```
+Um conflito de merge acontece quando o Git não consegue combinar automaticamente as alterações de duas branches, geralmente porque ambas mudaram o mesmo trecho.
 
 ---
 
@@ -25,26 +17,59 @@ Saída:
 ```text
 Auto-merging arquivo.txt
 CONFLICT (content): Merge conflict in arquivo.txt
+Automatic merge failed; fix conflicts and then commit the result.
 ```
 
 ---
 
-## Quando usar?
+## Como ler os marcadores
 
-- Quando duas alterações afetam a mesma parte de um arquivo.
-- Ao integrar branches com modificações concorrentes.
+O Git marca o trecho em conflito dentro do arquivo:
+
+```text
+<<<<<<< HEAD
+titulo: Oi
+=======
+titulo: Bem-vindo
+>>>>>>> feature/nova-funcionalidade
+```
+
+- Entre `<<<<<<<` e `=======`: a versão da sua branch atual.
+- Entre `=======` e `>>>>>>>`: a versão da branch que está sendo integrada.
+
+Em um **rebase**, os lados se invertem: `HEAD` é a base, e o outro lado é o seu commit.
 
 ---
 
 ## Como resolver?
 
-1. Abra o arquivo com conflito.
-2. Edite as partes marcadas pelo Git.
-3. Marque os arquivos como resolvidos com `git add`.
-4. Finalize o merge com `git commit`.
+1. Veja os arquivos em conflito com `git status`. Eles aparecem como `both modified`.
+2. Abra cada arquivo e decida o resultado: uma das versões ou uma combinação das duas.
+3. Apague os três marcadores. O trecho acima poderia ficar assim:
+
+```text
+titulo: Oi, bem-vindo
+```
+
+4. Marque o arquivo como resolvido e conclua o merge:
+
+```bash
+git add arquivo.txt
+git commit
+```
+
+---
+
+## Quero desistir do merge
+
+```bash
+git merge --abort
+```
+
+Isso cancela o merge e tenta restaurar o estado anterior. Consulte [Desfazer merge](undo-merge.md).
 
 ---
 
 ## Dica
 
-Revise cuidadosamente as marcas de conflito antes de concluir o merge.
+Antes do commit, execute os testes do projeto e procure marcadores esquecidos com `git diff --check HEAD`.
