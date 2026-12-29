@@ -1,4 +1,6 @@
-# Detached Head
+# Detached HEAD
+
+Nos comandos desta página, troque `a1b2c3d` pelo código do seu commit.
 
 ## O que é?
 
@@ -40,11 +42,11 @@ Encontre o commit e crie uma branch a partir dele:
 
 ```bash
 git reflog
-git switch -c feature/recuperada <commit>
+git switch -c feature/recuperada a1b2c3d
 ```
 
 ---
 
 ## Dica
 
-Para visitar um commit antigo de propósito, use `git switch --detach <commit>`.
+Para visitar um commit antigo de propósito, use `git switch --detach a1b2c3d`.

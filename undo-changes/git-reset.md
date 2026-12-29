@@ -1,8 +1,10 @@
 # Git Reset
 
+Nos comandos desta página, troque `a1b2c3d` pelo código do seu commit.
+
 ## O que é?
 
-O comando `git reset` move o ponteiro do branch para um commit anterior, alterando o estado do histórico e da área de staging.
+O comando `git reset` volta a branch para uma versão anterior. Dependendo da opção, o que você escreveu é mantido ou apagado, então confira abaixo antes de usar.
 
 ---
 
@@ -17,7 +19,7 @@ O comando `git reset` move o ponteiro do branch para um commit anterior, alteran
 ## Sintaxe
 
 ```bash
-git reset <opções> <commit>
+git reset --soft a1b2c3d
 ```
 
 ---

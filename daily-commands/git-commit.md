@@ -2,7 +2,7 @@
 
 ## O que é?
 
-O comando `git commit` registra as alterações preparadas no histórico do repositório.
+O comando `git commit` salva uma versão do projeto com tudo que você escolheu usando `git add`. A mensagem funciona como uma etiqueta: explica o que mudou. A versão fica só no seu computador até você usar `git push`.
 
 ---
 

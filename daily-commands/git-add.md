@@ -1,15 +1,17 @@
 # Git Add
 
+Nos comandos desta página, troque `index.html` pelo nome do seu arquivo.
+
 ## O que é?
 
-O comando `git add` prepara alterações para o próximo commit, movendo-as para a área de staging.
+O comando `git add` escolhe o que vai entrar na próxima versão. Pense em colocar arquivos em uma caixa antes de fechá-la. O Git chama essa caixa de **staging**.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git add <arquivo>
+git add index.html
 ```
 
 Ou para adicionar tudo:

@@ -2,7 +2,7 @@
 
 ## O que é?
 
-O comando `git diff` mostra as diferenças entre versões, arquivos ou estados do repositório.
+O comando `git diff` mostra, linha por linha, o que mudou nos arquivos. Linhas com `-` saíram, e linhas com `+` entraram.
 
 ---
 

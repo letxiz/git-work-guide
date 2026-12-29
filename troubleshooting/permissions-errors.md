@@ -1,50 +1,45 @@
-# Permissions Errors
+# Erros de permissão
 
-## O que é?
+## O que aconteceu?
 
-Esse problema ocorre quando o Git ou o sistema operacional impede a modificação ou leitura de determinados arquivos ou diretórios.
+O computador não deixou o Git ler ou mudar um arquivo. Quase sempre é porque outro programa está usando esse arquivo.
 
----
-
-## Sintaxe
-
-```bash
-git add .
-```
-
----
-
-## Exemplo
-
-```bash
-git add .
-```
-
-Saída:
+Mensagens comuns:
 
 ```text
-error: could not open 'arquivo.txt' for writing
+error: open("planilha.xlsx"): Permission denied
+error: unable to unlink old 'planilha.xlsx': Invalid argument
+fatal: Unable to create '.../.git/index.lock': File exists.
 ```
 
 ---
 
-## Quando usar?
+## Um arquivo não pode ser lido ou mudado
 
-- Quando arquivos não podem ser alterados ou salvos.
-- Quando há problemas de permissões no sistema operacional.
-- Quando um arquivo está protegido ou travado por outro processo.
+1. Feche os programas que usam o arquivo, como Word, Excel ou o próprio projeto rodando.
+2. Se a pasta fica no OneDrive ou no Google Drive, espere a sincronização terminar.
+3. Digite o comando de novo.
 
----
-
-## Como resolver?
-
-1. Verifique se o arquivo ou pasta possui permissões adequadas.
-2. Feche programas que possam estar usando o arquivo.
-3. Ajuste as permissões no sistema operacional, se necessário.
-4. Tente executar o comando novamente.
+Se continuar, reinicie o computador e tente outra vez. Evite abrir o terminal como administrador: isso pode criar arquivos que depois o seu usuário não consegue mudar.
 
 ---
 
-## Dica
+## `index.lock: File exists`
 
-Em ambientes Windows, confira se o arquivo não está aberto em outro editor ou aplicativo.
+O Git cria esse arquivo enquanto trabalha e apaga no fim. Se ele ficou, há um comando aberto ou algum foi interrompido.
+
+1. Feche outros terminais e programas que usam o Git nesse projeto, como o VS Code.
+2. Espere um pouco e tente de novo.
+3. Só se tiver certeza de que nenhum comando do Git está rodando, apague o arquivo, na pasta principal do projeto:
+
+```bash
+rm .git/index.lock
+```
+
+Apague somente o `index.lock`. A pasta `.git` guarda todas as versões do projeto.
+
+---
+
+## A mensagem fala de `publickey` ou `403`?
+
+O problema é o acesso ao GitHub, não o seu computador. Veja [Erros de autenticação](authentication-errors.md).

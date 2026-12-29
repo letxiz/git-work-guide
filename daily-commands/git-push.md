@@ -1,15 +1,17 @@
 # Git Push
 
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
+
 ## O que é?
 
-O comando `git push` envia os commits locais para um repositório remoto.
+O comando `git push` envia para o GitHub, ou outro remoto, as versões que você salvou no seu computador.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git push <remoto> <branch>
+git push origin feature/login
 ```
 
 ---
@@ -55,4 +57,4 @@ Significa que a branch ainda não está associada a uma branch remota. Execute `
 
 ## Dica
 
-Antes de fazer push, confirme a branch ativa com `git status`. Se o envio for recusado, consulte [Rejected Push](../troubleshooting/rejected-push.md).
+Antes de fazer push, confirme a branch ativa com `git status`. Se o envio for recusado, consulte [Push rejeitado](../troubleshooting/rejected-push.md).

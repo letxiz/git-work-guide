@@ -1,4 +1,6 @@
-# Wrong Branch
+# Branch errada
+
+Nos comandos desta página, troque `feature/login` pela branch certa, `main` pela branch errada e `a1b2c3d` pelo código do seu commit.
 
 ## O que é?
 
@@ -18,14 +20,14 @@ git log --oneline -3
 Troque para a branch correta. O Git leva as alterações junto quando isso é seguro:
 
 ```bash
-git switch <branch-correta>
+git switch feature/login
 ```
 
 Se o Git impedir a troca, guarde as alterações e reaplique-as na outra branch:
 
 ```bash
 git stash push -u
-git switch <branch-correta>
+git switch feature/login
 git stash pop
 ```
 
@@ -41,15 +43,15 @@ Os exemplos abaixo consideram **um commit**, o último da branch errada.
 2. Aplique o commit na branch correta:
 
 ```bash
-git switch <branch-correta>
-git cherry-pick <commit>
+git switch feature/login
+git cherry-pick a1b2c3d
 ```
 
 3. Confirme com `git log --oneline -3` que o commit está lá.
 4. Remova-o da branch errada:
 
 ```bash
-git switch <branch-errada>
+git switch main
 git reset --keep HEAD~1
 ```
 
@@ -58,9 +60,9 @@ git reset --keep HEAD~1
 Ainda na branch errada, crie a nova branch no commit atual e volte a branch errada um commit:
 
 ```bash
-git branch <branch-nova>
+git branch feature/login
 git reset --keep HEAD~1
-git switch <branch-nova>
+git switch feature/login
 ```
 
 O `--keep` remove o commit da branch, mas interrompe a operação se ela fosse sobrescrever alterações não commitadas.
@@ -72,8 +74,8 @@ O `--keep` remove o commit da branch, mas interrompe a operação se ela fosse s
 Copie o commit para a branch correta com `git cherry-pick`. Depois, desfaça-o na branch errada sem reescrever o histórico:
 
 ```bash
-git switch <branch-errada>
-git revert <commit>
+git switch main
+git revert a1b2c3d
 git push
 ```
 
@@ -81,4 +83,4 @@ git push
 
 ## Dica
 
-Se remover o commit errado por engano, consulte [Recover Commit](recover-commit.md).
+Se remover o commit errado por engano, consulte [Recuperar commit](recover-commit.md).

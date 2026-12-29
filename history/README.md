@@ -1,5 +1,7 @@
 # Histórico
 
+Não conhece uma palavra? Consulte as [palavras do Git](../getting-started/glossario.md).
+
 Esta seção reúne os comandos para consultar e investigar o histórico do repositório.
 
 ## Conteúdo

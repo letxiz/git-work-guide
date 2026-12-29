@@ -1,5 +1,7 @@
 # Pull Requests
 
+Nos comandos desta página, troque `index.html` pelo nome do seu arquivo.
+
 ## O que é?
 
 Um pull request (PR) é um pedido para integrar as alterações de uma branch em outra. Ele permite revisar e discutir o código antes do merge.
@@ -19,7 +21,7 @@ git switch -c feature/login
 ### 2. Faça as alterações e o commit
 
 ```bash
-git add <arquivo>
+git add index.html
 git commit -m "feat(auth): adiciona login com Google"
 ```
 
@@ -42,7 +44,7 @@ git push -u origin feature/login
 Faça as correções na mesma branch. O PR é atualizado a cada push:
 
 ```bash
-git add <arquivo>
+git add index.html
 git commit -m "fix(auth): trata login cancelado"
 git push
 ```
@@ -57,7 +59,7 @@ git merge origin/main
 git push
 ```
 
-Consulte [Merge Conflicts](../troubleshooting/merge-conflicts.md) se houver conflitos.
+Consulte [Conflitos de merge](../troubleshooting/merge-conflicts.md) se houver conflitos.
 
 ### 7. Limpe depois do merge
 

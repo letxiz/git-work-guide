@@ -2,7 +2,7 @@
 
 ## O que é?
 
-O comando `git reflog` exibe um registro das ações recentes realizadas no repositório, incluindo movimentos de `HEAD`.
+O comando `git reflog` é como um diário: mostra por onde você passou neste computador. Use para achar uma versão que parece ter sumido.
 
 ---
 

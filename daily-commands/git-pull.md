@@ -1,15 +1,17 @@
 # Git Pull
 
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
+
 ## O que é?
 
-O comando `git pull` busca as alterações do repositório remoto e as integra na branch atual.
+O comando `git pull` traz as novidades do GitHub, ou de outro remoto, e junta com o seu trabalho.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git pull <remoto> <branch>
+git pull origin feature/login
 ```
 
 Se a branch já está associada a uma branch remota, basta `git pull`.
@@ -58,7 +60,7 @@ git config pull.rebase false
 git config pull.rebase true
 ```
 
-Se houver conflitos, consulte [Merge Conflicts](../troubleshooting/merge-conflicts.md). Em um rebase, continue com `git rebase --continue` depois de resolvê-los ou cancele com `git rebase --abort`.
+Se houver conflitos, consulte [Conflitos de merge](../troubleshooting/merge-conflicts.md). Em um rebase, continue com `git rebase --continue` depois de resolvê-los ou cancele com `git rebase --abort`.
 
 ---
 

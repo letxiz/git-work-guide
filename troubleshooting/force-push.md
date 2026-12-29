@@ -1,50 +1,61 @@
-# Force Push
+# Push forçado
+
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
 
 ## O que é?
 
-Um push forçado pode substituir o histórico de uma branch remota e remover commits da referência compartilhada.
+Um push normal acrescenta versões no GitHub. Um push forçado **troca** o que está lá pelo que está no seu computador. O que só existia no GitHub pode sumir.
 
 ---
 
-## Sintaxe
+## Quando faz sentido?
 
-```bash
-git push --force-with-lease origin <branch>
-```
+Só quando estas duas coisas são verdade:
+
+- Você mudou commits que já tinha enviado, com [rebase](../branch-management/rebase.md) ou [amend](../commits/amend.md).
+- Só você usa essa branch.
+
+O push foi recusado e você não fez nada disso? Não force. Veja [Push rejeitado](rejected-push.md).
 
 ---
 
-## Exemplo
+## Como fazer?
+
+### 1. Confirme em qual branch você está
 
 ```bash
-git push --force-with-lease origin feature/minha-branch
+git status
 ```
 
-Saída:
+Não continue se for a `main` ou uma branch que outra pessoa usa.
+
+### 2. Envie com a trava de segurança
+
+```bash
+git push --force-with-lease origin feature/login
+```
+
+Deu certo se aparecer `(forced update)`:
 
 ```text
-To github.com:usuario/projeto.git
- + 1a2b3c4...5d6e7f8 feature/minha-branch -> feature/minha-branch (forced update)
+ + a1b2c3d...d4e5f6a feature/login -> feature/login (forced update)
 ```
 
----
+O `--force-with-lease` cancela o envio se alguém tiver mandado algo que o seu Git ainda não viu. O `--force` não confere isso: evite.
 
-## Quando usar?
+### Apareceu `stale info`
 
-- Quando você precisa sobrescrever o remoto após um rebase ou reset.
-- Em branches pessoais ou de uso controlado.
+A trava funcionou: há algo novo no GitHub. Veja o que é antes de decidir:
 
----
+```bash
+git fetch origin
+git log --oneline feature/login..origin/feature/login
+```
 
-## Como resolver?
-
-1. Certifique-se de que a alteração é realmente desejada.
-2. Confira os commits remotos e combine a alteração com quem usa a branch.
-3. Execute `git push --force-with-lease origin <branch>` com cuidado.
-4. Confirme o estado do remoto.
+**Atenção:** depois do `git fetch`, a trava não avisa mais sobre esses commits. Não repita o envio forçado sem conferir essa lista.
 
 ---
 
-## Dica
+## Forcei e apaguei algo
 
-`--force-with-lease` reduz o risco de sobrescrever alterações inesperadas, mas ainda reescreve o histórico remoto. Evite pushes forçados em branches compartilhadas.
+O código antigo é o primeiro da linha com `(forced update)`. Crie uma branch nele para recuperar, seguindo [Recuperar commit](recover-commit.md).

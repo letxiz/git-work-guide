@@ -1,8 +1,10 @@
 # Git Revert
 
+Nos comandos desta página, troque `a1b2c3d` pelo código do seu commit.
+
 ## O que é?
 
-O comando `git revert` cria um novo commit que desfaz as mudanças introduzidas por um commit anterior, sem alterar o histórico existente.
+O comando `git revert` cria uma nova versão que faz o contrário de outra. A antiga continua no histórico, por isso é a opção mais segura para algo que já foi enviado.
 
 ---
 
@@ -17,7 +19,7 @@ O comando `git revert` cria um novo commit que desfaz as mudanças introduzidas 
 ## Sintaxe
 
 ```bash
-git revert <commit>
+git revert a1b2c3d
 ```
 
 ---
@@ -31,13 +33,13 @@ git revert HEAD
 - Reverte o último commit criado.
 
 ```bash
-git revert --no-edit <commit>
+git revert --no-edit a1b2c3d
 ```
 
 - Cria o commit de reversão sem abrir o editor para mensagem.
 
 ```bash
-git revert -n <commit>
+git revert -n a1b2c3d
 ```
 
 - Reverte as alterações sem criar automaticamente um commit.

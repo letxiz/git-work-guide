@@ -1,50 +1,65 @@
-# Stash Conflicts
+# Conflitos de stash
 
-## O que é?
+## O que aconteceu?
 
-Os conflitos de stash acontecem quando o Git não consegue reaplicar automaticamente as alterações armazenadas.
-
----
-
-## Sintaxe
-
-```bash
-git stash pop
-```
-
----
-
-## Exemplo
-
-```bash
-git stash pop
-```
-
-Saída:
+Você guardou mudanças com `git stash` e, ao trazer de volta, o Git encontrou outra mudança no mesmo trecho. Ele pede que você escolha.
 
 ```text
-CONFLICT (content): Merge conflict in arquivo.txt
+CONFLICT (content): Merge conflict in bolo.txt
+The stash entry is kept in case you need it again.
 ```
 
----
-
-## Quando usar?
-
-- Quando você reaplica alterações de stash e há sobreposição com alterações atuais.
-- Quando o repositório já possui mudanças incompatíveis.
+A segunda linha é uma boa notícia: suas mudanças continuam guardadas.
 
 ---
 
 ## Como resolver?
 
-1. Abra os arquivos com conflito.
-2. Ajuste manualmente as mudanças.
-3. Marque os arquivos com `git add`.
-4. Confira o resultado com `git status` e `git diff --staged`. Faça um commit quando estiver pronto.
-5. Se o `git stash pop` causou conflito, o stash é mantido. Depois de conferir que recuperou tudo, use `git stash list` e remova a entrada correta com `git stash drop stash@{0}` (substitua o índice se necessário).
+### 1. Abra o arquivo
+
+O trecho em dúvida fica entre marcas:
+
+```text
+<<<<<<< Updated upstream
+4 ovos
+=======
+3 ovos grandes
+>>>>>>> Stashed changes
+```
+
+- Em cima: o que está na branch agora.
+- Embaixo: o que você tinha guardado.
+
+### 2. Escolha como deve ficar
+
+Deixe só o texto certo e apague as três linhas de marcas:
+
+```text
+4 ovos grandes
+```
+
+### 3. Avise o Git que resolveu
+
+Troque `bolo.txt` pelo nome do seu arquivo:
+
+```bash
+git add bolo.txt
+git status
+```
+
+### 4. Limpe a gaveta
+
+Depois de um conflito, o Git não apaga o que estava guardado. Quando tiver certeza de que recuperou tudo, veja a lista e apague o item certo:
+
+```bash
+git stash list
+git stash drop "stash@{0}"
+```
+
+O `stash@{0}` é o mais recente. Confira o número antes, porque apagar não pede confirmação.
 
 ---
 
-## Dica
+## O Git nem tentou trazer
 
-Use `git stash list` para verificar os stashes disponíveis antes de reaplicar.
+Se aparecer `would be overwritten by merge`, você tem mudanças sem commit no mesmo arquivo. Faça o commit delas e rode `git stash pop` de novo. Nada foi perdido.

@@ -2,14 +2,14 @@
 
 ## O que é?
 
-O comando `git fetch` busca atualizações do repositório remoto sem aplicar alterações na branch local.
+O comando `git fetch` verifica se há novidades no GitHub, ou em outro remoto, e baixa as informações. Seus arquivos não mudam: para juntar as novidades ao seu trabalho, use `git pull`.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git fetch <remoto>
+git fetch origin
 ```
 
 ---

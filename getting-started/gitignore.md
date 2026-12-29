@@ -1,5 +1,7 @@
 # Ignorar arquivos com .gitignore
 
+Nos comandos desta página, troque `index.html` pelo nome do seu arquivo.
+
 ## O que é?
 
 O arquivo `.gitignore` lista o que o Git não deve começar a rastrear, como dependências, arquivos gerados e credenciais. Normalmente, ele fica na raiz do projeto e deve ser commitado.
@@ -48,7 +50,7 @@ git commit -m "chore: para de rastrear o .env"
 
 O arquivo continua no seu computador, mas será removido do repositório a partir desse commit. Quem atualizar o projeto poderá ter a cópia local removida.
 
-Para uma pasta, use `git rm -r --cached <pasta>`.
+Para uma pasta, use `git rm -r --cached node_modules`.
 
 ---
 
@@ -63,7 +65,7 @@ O arquivo continua no histórico mesmo depois do `git rm --cached`. Se uma crede
 Para descobrir qual regra está ignorando um arquivo:
 
 ```bash
-git check-ignore -v <arquivo>
+git check-ignore -v index.html
 ```
 
 O GitHub mantém modelos para várias linguagens em https://github.com/github/gitignore.

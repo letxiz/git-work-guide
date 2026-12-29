@@ -1,15 +1,17 @@
 # Git Blame
 
+Nos comandos desta página, troque `index.html` pelo nome do seu arquivo.
+
 ## O que é?
 
-O comando `git blame` mostra, para cada linha de um arquivo, quem alterou e em qual commit.
+O comando `git blame` mostra quem alterou cada linha de um arquivo por último e em qual versão.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git blame <arquivo>
+git blame index.html
 ```
 
 ---
