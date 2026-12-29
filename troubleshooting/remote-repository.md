@@ -1,51 +1,52 @@
-# Remote Repository
+# Repositório remoto
+
+Nos comandos desta página, troque o endereço pelo do seu projeto.
 
 ## O que é?
 
-Esta página ajuda a resolver problemas relacionados a repositórios remotos, como conexão, autenticação e sincronização.
+O remoto é a cópia do projeto que está na internet. O Git guarda o endereço dela com um apelido, quase sempre `origin`.
 
----
-
-## Sintaxe
+Veja qual está cadastrado:
 
 ```bash
 git remote -v
 ```
-
----
-
-## Exemplo
-
-```bash
-git remote -v
-```
-
-Saída:
 
 ```text
 origin  https://github.com/usuario/projeto.git (fetch)
 origin  https://github.com/usuario/projeto.git (push)
 ```
 
----
-
-## Quando usar?
-
-- Quando você precisa verificar os remotos configurados.
-- Quando há problemas de push, pull ou clone.
-- Quando o repositório remoto foi alterado.
+As duas linhas são normais: uma é para receber e a outra é para enviar.
 
 ---
 
-## Como resolver?
+## Não apareceu nada
 
-1. Confira os remotos configurados com `git remote -v`.
-2. Verifique se a URL está correta.
-3. Se necessário, adicione ou troque o remoto com `git remote add` ou `git remote set-url`.
-4. Teste novamente o fluxo com `git fetch` ou `git pull`.
+O projeto ainda não está ligado ao GitHub. A mensagem de erro costuma ser `'origin' does not appear to be a git repository`. Cadastre o endereço:
+
+```bash
+git remote add origin https://github.com/usuario/projeto.git
+```
+
+No GitHub, você encontra o endereço no botão **Code** da página do projeto.
 
 ---
 
-## Dica
+## O endereço está errado
 
-Manter o remoto configurado corretamente evita diversos problemas de sincronização.
+Isso causa `Repository not found`. Também acontece `remote origin already exists` se você tentar cadastrar outra vez. Troque o endereço:
+
+```bash
+git remote set-url origin https://github.com/usuario/projeto.git
+```
+
+---
+
+## Confira
+
+```bash
+git fetch origin
+```
+
+Se terminar sem erro, a ligação está certa. Se o endereço está correto e ainda aparece `Repository not found`, sua conta pode não ter acesso: veja [Erros de autenticação](authentication-errors.md).

@@ -1,5 +1,7 @@
 # Comandos do dia a dia
 
+Não conhece uma palavra? Consulte as [palavras do Git](../getting-started/glossario.md).
+
 Esta seção reúne os comandos usados com mais frequência no trabalho com Git.
 
 ## Conteúdo

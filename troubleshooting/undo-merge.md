@@ -1,4 +1,6 @@
-# Undo Merge
+# Desfazer merge
+
+Nos comandos desta página, troque `a1b2c3d` pelo código do seu commit.
 
 ## O que é?
 
@@ -8,7 +10,7 @@ A forma de desfazer um merge depende de ele ter sido concluído e enviado para o
 | --- | --- |
 | O merge ainda está em andamento | `git merge --abort` |
 | O merge foi concluído, mas não enviado | `git reset --merge ORIG_HEAD` |
-| O merge já foi enviado | `git revert -m 1 <commit-do-merge>` |
+| O merge já foi enviado | `git revert -m 1 a1b2c3d` |
 
 ---
 
@@ -50,16 +52,16 @@ Encontre o commit de merge e crie um commit que desfaz suas alterações:
 
 ```bash
 git log --oneline --merges -5
-git revert -m 1 <commit-do-merge>
+git revert -m 1 a1b2c3d
 git push
 ```
 
-O `-m 1` mantém o lado do primeiro pai, normalmente a branch que recebeu o merge. Confira os pais com `git show <commit-do-merge>`.
+O `-m 1` mantém o lado do primeiro pai, normalmente a branch que recebeu o merge. Confira os pais com `git show a1b2c3d`.
 
-Se o merge foi fast-forward, não existe commit de merge. Nesse caso, reverta os commits com `git revert <commit>`, sem `-m`.
+Se o merge foi fast-forward, não existe commit de merge. Nesse caso, reverta os commits com `git revert a1b2c3d`, sem `-m`.
 
 ---
 
 ## Dica
 
-Depois de reverter um merge, integrar a mesma branch novamente não traz de volta as alterações revertidas. Para recuperá-las, reverta o commit de reversão com `git revert <commit-da-reversao>`.
+Depois de reverter um merge, integrar a mesma branch novamente não traz de volta as alterações revertidas. Para recuperá-las, reverta o commit de reversão com `git revert d4e5f6a`.

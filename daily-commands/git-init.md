@@ -2,7 +2,7 @@
 
 ## O que é?
 
-O comando `git init` inicializa um novo repositório Git em um diretório local.
+O comando `git init` faz o Git começar a acompanhar uma pasta do seu computador. A partir daí, você pode salvar versões do que está nela.
 
 ---
 

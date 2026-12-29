@@ -1,4 +1,4 @@
-# Merge Conflicts
+# Conflitos de merge
 
 ## O que é?
 
@@ -66,7 +66,7 @@ git commit
 git merge --abort
 ```
 
-Isso cancela o merge e tenta restaurar o estado anterior. Consulte [Undo Merge](undo-merge.md).
+Isso cancela o merge e tenta restaurar o estado anterior. Consulte [Desfazer merge](undo-merge.md).
 
 ---
 

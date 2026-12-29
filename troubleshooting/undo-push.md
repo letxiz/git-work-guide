@@ -1,48 +1,53 @@
-# Undo Push
+# Desfazer push
 
-## O que é?
+Nos comandos desta página, troque `a1b2c3d` pelo código do seu commit.
 
-Esse procedimento ajuda a desfazer um push que já foi enviado para o repositório remoto.
+## O que aconteceu?
 
----
-
-## Sintaxe
-
-```bash
-git revert <commit>
-```
+Você enviou para o GitHub um commit que não deveria. O caminho seguro é o `git revert`: ele cria um commit novo que faz o contrário do errado. O histórico continua lá e ninguém da equipe é atrapalhado.
 
 ---
 
-## Exemplo
+## Enviei uma senha ou um dado secreto
 
-```bash
-git revert HEAD
-```
-
-Saída:
-
-```text
-[main 6f7a8b9] Revert "Adiciona documentação inicial"
-```
-
----
-
-## Quando usar?
-
-- Quando um push acidental foi enviado para o remoto.
-- Quando você precisa desfazer uma alteração sem reescrever o histórico remoto.
+**Troque a senha ou cancele a chave agora**, no serviço de onde ela veio. O `git revert` não esconde nada: o valor continua visível no histórico, e alguém já pode ter copiado.
 
 ---
 
 ## Como resolver?
 
-1. Identifique o commit que precisa ser revertido.
-2. Execute `git revert <commit>`.
-3. Envie a reversão com `git push`.
+### 1. Ache o commit
+
+```bash
+git log --oneline -5
+```
+
+Copie o código que aparece no começo da linha.
+
+### 2. Desfaça
+
+```bash
+git revert --no-edit a1b2c3d
+```
+
+```text
+[main d4e5f6a] Revert "Muda a cor do botão"
+```
+
+Se aparecer `CONFLICT`, outra mudança mexeu no mesmo trecho. Para desistir, use `git revert --abort`.
+
+### 3. Envie
+
+```bash
+git push
+```
 
 ---
 
-## Dica
+## São vários commits
 
-Para ambientes compartilhados, o `git revert` é geralmente mais seguro do que `git reset`.
+Desfaça um por vez, do mais novo para o mais antigo.
+
+## Era um merge
+
+O comando é um pouco diferente. Veja [Desfazer merge](undo-merge.md).

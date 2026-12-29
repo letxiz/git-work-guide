@@ -1,28 +1,44 @@
 # Como criar uma branch?
 
-Use este comando para criar uma nova branch a partir do estado atual do repositório:
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
+
+## Passo a passo
+
+### 1. Vá para a main e receba as novidades
+
+A branch nova começa igual ao lugar em que você está. Por isso, parta da `main` atualizada:
 
 ```bash
-git branch <nome-da-branch>
+git switch main
+git pull
 ```
 
-Se você quiser criar e trocar para a branch em um único passo:
+O projeto ainda não está no GitHub? Pule o `git pull`.
+
+### 2. Crie e entre na branch
 
 ```bash
-git switch -c <nome-da-branch>
+git switch -c feature/login
 ```
 
-## Exemplo
-
-```bash
-git switch -c feature/nova-funcionalidade
+```text
+Switched to a new branch 'feature/login'
 ```
 
-## Quando usar
+O `-c` quer dizer "criar". A partir daqui, seus commits vão para essa branch, e a `main` não muda.
 
-- Para iniciar uma nova tarefa sem mexer na branch principal.
-- Para organizar o trabalho por funcionalidade ou correção.
+---
+
+## Já comecei a mexer nos arquivos
+
+Tudo bem. Se ainda não fez commit, use só o comando do passo 2. As mudanças vão junto para a branch nova.
+
+## Apareceu `already exists`
+
+Já existe uma branch com esse nome. Entre nela com `git switch feature/login` ou escolha outro nome.
+
+---
 
 ## Dica
 
-Escolha um nome claro e consistente, como `feature/` ou `fix/`.
+Não sabe que nome dar? Veja [como escolher um bom nome](branch-naming.md). Para enviar a branch ao GitHub, veja [o primeiro push de uma branch](../daily-commands/git-push.md#primeiro-push-de-uma-branch).

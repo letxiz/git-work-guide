@@ -7,13 +7,13 @@ O comando `git branch -m` renomeia uma branch local.
 Para renomear a branch atual:
 
 ```bash
-git branch -m <novo-nome>
+git branch -m feature/nome-novo
 ```
 
 Para renomear outra branch:
 
 ```bash
-git branch -m <nome-atual> <novo-nome>
+git branch -m feature/nome-antigo feature/nome-novo
 ```
 
 ## Branch que já está no remoto

@@ -2,7 +2,7 @@
 
 ## O que é?
 
-O `git status` exibe o estado atual do repositório, mostrando alterações, arquivos rastreados, não rastreados e informações sobre a branch atual.
+O comando `git status` mostra a situação do projeto: em qual branch você está, o que mudou e o que vai entrar na próxima versão. Ele não altera nada, então use sempre que tiver dúvida.
 
 ---
 

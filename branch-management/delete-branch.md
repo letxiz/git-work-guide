@@ -1,24 +1,49 @@
-# Como apagar uma branch local?
+# Como apagar uma branch do computador?
 
-O comando `git branch -d` exclui uma branch local após ela já ter sido integrada.
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
 
-## Sintaxe
+## Passo a passo
 
-```bash
-git branch -d <nome-da-branch>
-```
+### 1. Saia da branch
 
-## Exemplo
+O Git não apaga a branch em que você está:
 
 ```bash
-git branch -d feature/nova-funcionalidade
+git switch main
 ```
 
-## Quando usar
+### 2. Apague
 
-- Para remover branches que já não são mais necessárias.
-- Depois de concluir e mesclar o trabalho.
+```bash
+git branch -d feature/login
+```
 
-## Dica
+```text
+Deleted branch feature/login (was a1b2c3d).
+```
 
-Use `-d` para exclusão segura e `-D` para forçar a remoção.
+Isso apaga só no seu computador. A cópia no GitHub continua lá: veja [como apagar a do GitHub](remote-branches.md).
+
+---
+
+## Apareceu `is not fully merged`
+
+O Git está protegendo você: essa branch tem commits que ainda não foram juntados. Veja quais são:
+
+```bash
+git log --oneline main..feature/login
+```
+
+- **Quer manter esse trabalho?** [Junte a branch](merge.md) antes de apagar.
+- **Já foi juntada pelo GitHub?** Atualize a `main` com `git pull` e tente de novo. Se o aviso continuar, confirme no pull request que tudo entrou.
+- **Tem certeza de que não precisa?** O `-D` maiúsculo apaga mesmo assim:
+
+```bash
+git branch -D feature/login
+```
+
+---
+
+## Apaguei sem querer
+
+Costuma ter volta. Veja [Recuperar branch](../troubleshooting/recover-branch.md).

@@ -1,15 +1,17 @@
 # Git Restore
 
+Nos comandos desta página, troque `index.html` pelo nome do seu arquivo.
+
 ## O que é?
 
-O comando `git restore` restaura arquivos para o estado atual ou para um commit anterior.
+O comando `git restore` volta um arquivo para como estava antes. Cuidado: o que você escreveu nele e ainda não salvou no Git é perdido. Com `--staged`, ele só desfaz o `git add` e mantém o que você escreveu.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git restore <arquivo>
+git restore index.html
 ```
 
 ---
@@ -37,4 +39,4 @@ Saída:
 
 ## Dica
 
-Use `git restore --staged <arquivo>` quando quiser retirar um arquivo da área de staging sem perder a alteração local.
+Use `git restore --staged index.html` quando quiser retirar um arquivo da área de staging sem perder a alteração local.

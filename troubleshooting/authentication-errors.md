@@ -1,4 +1,6 @@
-# Authentication Errors
+# Erros de autenticação
+
+Nos comandos desta página, troque o endereço pelo do seu projeto.
 
 ## O que é?
 
@@ -50,7 +52,7 @@ ssh -T git@github.com
 ssh-add -l
 ```
 
-3. Se não estiver, carregue ou crie uma chave e cadastre a parte pública no GitHub. Siga o guia de [SSH](../getting-started/ssh.md).
+3. Se não estiver, carregue ou crie uma chave e cadastre a parte pública no GitHub. Siga o guia de [Chaves SSH](../getting-started/ssh.md).
 
 ---
 
@@ -59,7 +61,7 @@ ssh-add -l
 O repositório pode não existir ou sua conta pode não ter acesso a ele. O GitHub mostra a mesma mensagem nos dois casos.
 
 1. Confira a URL com `git remote -v`.
-2. Corrija, se necessário, com `git remote set-url origin <url>`.
+2. Corrija, se necessário, com `git remote set-url origin https://github.com/usuario/projeto.git`.
 3. Confirme se você está usando a conta certa e se ela tem acesso ao repositório.
 
 ---

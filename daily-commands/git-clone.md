@@ -1,15 +1,17 @@
 # Git Clone
 
+Nos comandos desta página, troque o endereço pelo do seu projeto.
+
 ## O que é?
 
-O comando `git clone` cria uma cópia local de um repositório remoto.
+O comando `git clone` baixa um projeto que já existe, por exemplo no GitHub, com todas as versões salvas.
 
 ---
 
 ## Sintaxe
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/usuario/projeto.git
 ```
 
 ---

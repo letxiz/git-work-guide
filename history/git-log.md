@@ -2,7 +2,7 @@
 
 ## O que é?
 
-O comando `git log` exibe o histórico de commits do repositório.
+O comando `git log` mostra a lista de versões salvas, da mais nova para a mais antiga. Se a lista for longa, aperte `q` para sair.
 
 ---
 

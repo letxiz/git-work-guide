@@ -1,24 +1,58 @@
-# Como fazer rebase?
+# Como reorganizar commits com rebase?
 
-O comando `git rebase` reaplica commits de uma branch sobre outra, reorganizando a linha do tempo.
+**Está começando?** Use o [merge](merge.md). Ele resolve a mesma necessidade com menos risco. Volte aqui quando a sua equipe pedir rebase.
 
-## Sintaxe
+## O que é?
 
-```bash
-git rebase <nome-da-branch>
+O `git rebase` refaz os seus commits em cima da versão mais nova de outra branch. O histórico fica em uma linha só, como se você tivesse começado hoje.
+
+```text
+antes:    A — B — C        main
+               \
+                D          sua branch
+
+depois:   A — B — C        main
+                   \
+                    D'     sua branch
 ```
 
-## Exemplo
+O `D'` tem as mesmas mudanças do `D`, mas é um commit novo, com outro código. Por isso, **não use rebase em uma branch que outras pessoas também usam**.
+
+---
+
+## Passo a passo
+
+Com tudo salvo em commits, e na sua branch:
 
 ```bash
-git rebase main
+git fetch origin
+git rebase origin/main
 ```
 
-## Quando usar
+```text
+Successfully rebased and updated refs/heads/feature/login.
+```
 
-- Para manter um histórico mais linear antes de realizar um merge.
-- Quando a branch precisa ser atualizada com a base principal.
+---
 
-## Dica
+## Apareceu `CONFLICT`
 
-Use rebase com cuidado em branches compartilhadas, pois ele reescreve o histórico.
+1. Abra o arquivo e escolha como deve ficar, como em [Conflitos de merge](../troubleshooting/merge-conflicts.md).
+2. Marque como resolvido e continue. Troque `index.html` pelo nome do seu arquivo:
+
+```bash
+git add index.html
+git rebase --continue
+```
+
+Pode acontecer mais de uma vez, porque o Git refaz um commit por vez. Para desistir e voltar para antes:
+
+```bash
+git rebase --abort
+```
+
+---
+
+## O push foi recusado depois
+
+É esperado se a branch já estava no GitHub, porque os commits mudaram de código. Se só você usa a branch, veja [Push forçado](../troubleshooting/force-push.md).

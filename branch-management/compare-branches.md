@@ -1,25 +1,41 @@
 # Como comparar duas branches?
 
-Para ver as diferenças entre duas branches, use o comando abaixo:
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
+
+## O que mudou nos arquivos?
 
 ```bash
-git diff main...feature/minha-branch
+git diff main...feature/login
 ```
 
-Esse comando mostra o que mudou na sua branch em relação à branch principal.
+São três pontos entre os nomes. O comando mostra o que a sua branch mudou desde que saiu da `main`:
 
-## Exemplo
+```text
+-3 ovos
++4 ovos
+```
+
+- `-` é a linha que saiu.
+- `+` é a linha que entrou.
+
+Aperte **q** para sair. Se não apareceu nada, a branch não tem commits com mudanças.
+
+## Só quero saber quais arquivos mudaram
 
 ```bash
-git diff main...feature/nova-funcionalidade
+git diff --stat main...feature/login
 ```
 
-## Quando usar
+## Quais commits só existem na minha branch?
 
-- Para revisar o que a sua branch adicionou ou alterou.
-- Para conferir se a branch já está pronta para merge.
-- Para comparar uma branch com a `main` antes de abrir um pull request.
+```bash
+git log --oneline main..feature/login
+```
 
-## Dica
+Aqui são dois pontos.
 
-Você também pode usar `git log main..feature/minha-branch` para ver os commits que existem em uma branch e não na outra.
+---
+
+## Quando usar?
+
+Antes de [juntar a branch](merge.md) ou abrir um [pull request](../collaboration/pull-requests.md), para conferir se só entrou o que devia. Mudanças sem commit não aparecem nessa comparação: veja essas com `git diff`.

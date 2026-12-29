@@ -1,28 +1,48 @@
 # Como atualizar minha branch com a main?
 
-Esse é um dos cenários mais comuns antes de abrir um pull request ou continuar o trabalho.
+Nos comandos desta página, troque `feature/login` pelo nome da sua branch.
+
+## Para que serve?
+
+Enquanto você trabalha na sua branch, outras pessoas podem mudar a `main`. Trazer essas novidades para a sua branch evita surpresas na hora de juntar.
+
+---
 
 ## Passo a passo
 
-```bash
-git fetch origin
-git switch <nome-da-branch>
-git merge origin/main
-```
-
-Se você preferir rebase:
+### 1. Salve o que está fazendo
 
 ```bash
-git fetch origin
-git switch <nome-da-branch>
-git rebase origin/main
+git status
 ```
 
-## Quando usar
+Se houver mudanças sem commit, faça o commit delas antes.
 
-- Para trazer as mudanças mais recentes da branch principal para a sua branch.
-- Para evitar conflitos antes de integrar o trabalho.
+### 2. Busque as novidades
 
-## Dica
+```bash
+git switch feature/login
+git fetch origin
+```
 
-Use `merge` quando a branch já estiver compartilhada com outras pessoas. Use `rebase` quando você quer um histórico mais linear e a branch ainda não foi compartilhada.
+O `git fetch` só busca. Seus arquivos ainda não mudam.
+
+### 3. Junte com a sua branch
+
+```bash
+git merge --no-edit origin/main
+```
+
+Se aparecer `Already up to date`, sua branch já estava atualizada. Se aparecer `CONFLICT`, siga [Conflitos de merge](../troubleshooting/merge-conflicts.md).
+
+### 4. Envie, se a branch já está no GitHub
+
+```bash
+git push
+```
+
+---
+
+## Minha equipe usa rebase
+
+No lugar do passo 3, use `git rebase origin/main`. Antes, leia [como o rebase funciona](rebase.md), porque ele muda commits que já existem.
