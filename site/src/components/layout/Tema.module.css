@@ -1,0 +1,14 @@
+/* O CSS escolhe o ícone, então ele já aparece certo antes de o React carregar. */
+.lua,
+.sol {
+  display: grid;
+}
+
+.sol,
+:global([data-tema='escuro']) .lua {
+  display: none;
+}
+
+:global([data-tema='escuro']) .sol {
+  display: grid;
+}

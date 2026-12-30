@@ -1,0 +1,71 @@
+/* Botões com "altura": afundam quando são apertados, como em um painel. */
+.principal,
+.luz,
+.secundario,
+.discreto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+.principal,
+.luz,
+.secundario {
+  --altura: 5px;
+  margin-bottom: var(--altura);
+  padding: 0 22px;
+  border-radius: var(--raio);
+  box-shadow: 0 var(--altura) 0 var(--lateral);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.principal:active,
+.luz:active,
+.secundario:active {
+  transform: translateY(var(--altura));
+  box-shadow: 0 0 0 var(--lateral);
+}
+
+.principal {
+  --lateral: #202d46;
+  background: var(--acao);
+  color: #fff;
+}
+
+.principal:hover {
+  background: var(--acao-forte);
+}
+
+.luz {
+  --lateral: #8f5200;
+  background: var(--luz);
+  color: var(--luz-texto);
+}
+
+.luz:hover {
+  background: #f7cd8d;
+}
+
+.secundario {
+  --lateral: var(--borda);
+  border: 2px solid var(--borda);
+  background: var(--fundo);
+}
+
+.secundario:hover {
+  background: var(--suave);
+}
+
+.discreto {
+  color: var(--destaque);
+  text-underline-offset: 4px;
+}
+
+.discreto:hover {
+  text-decoration: underline;
+}
