@@ -71,6 +71,12 @@ export const conquistas: Conquista[] = [
     ganhou: (p) => acabou(p, 'facil')
   },
   {
+    id: 'intermediario',
+    nome: 'Chef do recife',
+    como: 'Termine o modo intermediário',
+    ganhou: (p) => acabou(p, 'intermediario')
+  },
+  {
     id: 'perfeito',
     nome: 'Mergulho perfeito',
     como: `Junte as ${ESTRELAS_POSSIVEIS} estrelas`,

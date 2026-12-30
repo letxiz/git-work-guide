@@ -1,11 +1,12 @@
 import { facil } from './facil'
+import { intermediario } from './intermediario'
 import type { Modo } from './modos'
 import type { Fase } from './tiposDaFase'
 
 export type * from './tiposDaFase'
 
 /** Cada modo é uma expedição, com fases próprias. */
-export const fases: Fase[] = [...facil]
+export const fases: Fase[] = [...facil, ...intermediario]
 
 export const fasesDoModo = (modo: Modo) => fases.filter((f) => f.modo === modo)
 

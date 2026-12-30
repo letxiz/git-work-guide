@@ -14,6 +14,12 @@ export const modos: InfoDoModo[] = [
     nome: 'Fácil',
     titulo: 'Primeiro mergulho',
     resumo: 'Aprenda o básico, passo a passo. Cada comando novo aparece pronto.'
+  },
+  {
+    id: 'intermediario',
+    nome: 'Intermediário',
+    titulo: 'Restaurante no recife',
+    resumo: 'Resolva problemas do dia a dia de uma equipe, montando os comandos com peças.'
   }
 ]
 
