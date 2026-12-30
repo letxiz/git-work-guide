@@ -1,0 +1,57 @@
+.menu > li {
+  border-bottom: 1px solid var(--divisa);
+}
+
+.menu summary,
+.direto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary:hover,
+.direto:hover {
+  color: var(--destaque);
+}
+
+.menu summary svg {
+  transition: transform 0.15s;
+}
+
+.menu details[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.menu details ul {
+  padding-bottom: 12px;
+}
+
+.menu details a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: var(--raio);
+  color: var(--texto-suave);
+}
+
+.menu details a:hover {
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menu a[aria-current] {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.menu details a[aria-current] {
+  background: var(--suave);
+}

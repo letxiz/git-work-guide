@@ -2,6 +2,7 @@ import { IconBrandGithub } from '@tabler/icons-react'
 import Link from 'next/link'
 import { Icone } from '@/components/ui/Icone'
 import { site } from '@/lib/site'
+import { Busca } from './Busca'
 import css from './Cabecalho.module.css'
 import { Menu } from './Menu'
 import { Tema } from './Tema'
@@ -19,6 +20,7 @@ export function Cabecalho() {
           {inicio} <span>{fim}</span>
         </Link>
         <Menu />
+        <Busca />
         <Tema />
         <a
           className={`${css.icone} ${css.github}`}

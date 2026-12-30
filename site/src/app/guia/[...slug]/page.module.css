@@ -1,0 +1,143 @@
+.pagina {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 210px;
+  align-items: start;
+  gap: 56px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+.lateral,
+.sumario {
+  position: sticky;
+  top: calc(var(--altura-topo) + 24px);
+  max-height: calc(100dvh - var(--altura-topo) - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borda) transparent;
+}
+
+.menuNoCelular {
+  display: none;
+}
+
+.artigo {
+  width: 100%;
+  max-width: 740px;
+}
+
+.artigo h1 {
+  margin-bottom: 24px;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.sumario h2 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.sumario li a {
+  display: block;
+  padding: 5px 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.sumario li[data-nivel='3'] a {
+  padding-left: 14px;
+}
+
+.sumario li a:hover {
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fonte {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--destaque);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.vizinhas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divisa);
+}
+
+.vizinhas a {
+  padding: 8px 0;
+  font-weight: 700;
+}
+
+.vizinhas a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.vizinhas small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.vizinhas .proxima {
+  grid-column: 2;
+  text-align: right;
+}
+
+.proxima small {
+  justify-content: flex-end;
+}
+
+@media (max-width: 1200px) {
+  .pagina {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .sumario {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .pagina {
+    display: block;
+    padding: 20px 20px 56px;
+  }
+
+  .lateral {
+    display: none;
+  }
+
+  .menuNoCelular {
+    display: block;
+    margin-bottom: 28px;
+    padding: 0 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+  }
+
+  .menuNoCelular > summary {
+    padding: 13px 0;
+    color: var(--destaque);
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
