@@ -1,0 +1,37 @@
+.linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 3px 6px 3px 16px;
+  border-radius: var(--raio);
+}
+
+.linha code {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.escuro {
+  background: var(--bloco);
+  color: #fff;
+}
+
+.claro {
+  background: var(--fundo-claro);
+}
+
+.preenchido {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--preenchido);
+  color: #0c1927;
+  font-weight: 600;
+}
+
+.exemplo {
+  border-bottom: 2px dashed currentColor;
+  font-weight: 600;
+}

@@ -1,0 +1,94 @@
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 2px solid var(--destaque);
+  border-radius: var(--raio);
+  background: var(--fundo);
+}
+
+.campo:focus-within {
+  box-shadow: 0 0 0 3px var(--suave);
+}
+
+.campo svg {
+  color: var(--destaque);
+}
+
+.campo input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 1.1rem;
+}
+
+.campo input::placeholder {
+  color: var(--texto-dica);
+  opacity: 1;
+}
+
+.grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 18px 0 10px;
+}
+
+.grupos button {
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.grupos button:hover {
+  color: var(--texto);
+}
+
+.grupos button[aria-pressed='true'] {
+  border-color: var(--apoio);
+  color: var(--texto);
+}
+
+.lista li {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.15fr) 160px;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--divisa);
+}
+
+.lista a {
+  font-weight: 650;
+}
+
+.lista a:hover {
+  color: var(--destaque);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lista small {
+  display: block;
+  margin-top: 3px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.vazio {
+  padding: 32px 0;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 800px) {
+  .lista li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 16px 0;
+  }
+}
