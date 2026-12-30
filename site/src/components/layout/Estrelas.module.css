@@ -1,0 +1,55 @@
+/* A barrinha embaixo enche conforme a pessoa junta estrelas. */
+.estrelas {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  overflow: hidden;
+  padding: 0 14px 4px;
+  border-radius: var(--raio);
+  background: var(--topo-campo);
+  box-shadow: inset 0 -5px 0 #08121b;
+  color: var(--luz);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.estrelas:hover {
+  color: #fff;
+}
+
+.estrelas small {
+  color: #dee5ed;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.barra {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: var(--luz);
+  transition: width 0.5s;
+}
+
+@media (max-width: 1140px) {
+  .estrelas {
+    padding: 0 10px 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .estrelas small {
+    display: none;
+  }
+}
+
+/* Em telas muito estreitas não cabe, e o total continua em “Suas conquistas”. */
+@media (max-width: 350px) {
+  .estrelas {
+    display: none;
+  }
+}

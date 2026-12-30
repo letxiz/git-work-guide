@@ -4,6 +4,7 @@ import { Icone } from '@/components/ui/Icone'
 import { site } from '@/lib/site'
 import { Busca } from './Busca'
 import css from './Cabecalho.module.css'
+import { Estrelas } from './Estrelas'
 import { Menu } from './Menu'
 import { Tema } from './Tema'
 
@@ -21,6 +22,7 @@ export function Cabecalho() {
         </Link>
         <Menu />
         <Busca />
+        <Estrelas />
         <Tema />
         <a
           className={`${css.icone} ${css.github}`}

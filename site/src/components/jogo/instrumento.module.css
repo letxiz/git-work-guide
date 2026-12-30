@@ -1,0 +1,17 @@
+/* Os quadros da cabine */
+.quadro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 3px solid #4f637d;
+  border-radius: 16px;
+  background: #0c1927;
+}
+
+.quadro > h2 {
+  padding: 10px 16px;
+  background: #243242;
+  font-size: 0.85rem;
+  font-weight: 700;
+}

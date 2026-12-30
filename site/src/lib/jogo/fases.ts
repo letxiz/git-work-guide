@@ -1,0 +1,16 @@
+import { facil } from './facil'
+import type { Modo } from './modos'
+import type { Fase } from './tiposDaFase'
+
+export type * from './tiposDaFase'
+
+/** Cada modo é uma expedição, com fases próprias. */
+export const fases: Fase[] = [...facil]
+
+export const fasesDoModo = (modo: Modo) => fases.filter((f) => f.modo === modo)
+
+/** A próxima fase da mesma expedição. */
+export function faseSeguinte(fase: Fase): Fase | undefined {
+  const lista = fasesDoModo(fase.modo)
+  return lista[lista.indexOf(fase) + 1]
+}

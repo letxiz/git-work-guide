@@ -1,0 +1,53 @@
+.helice {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bicho {
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .helice {
+    animation: girar 0.5s linear infinite alternate;
+  }
+
+  .bicho {
+    animation: nadar 14s ease-in-out infinite alternate;
+  }
+
+  .pulsa {
+    animation: pulsar 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes girar {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes nadar {
+  from {
+    translate: 24px 0;
+  }
+
+  to {
+    translate: -50px 14px;
+  }
+}
+
+@keyframes pulsar {
+  from {
+    translate: 0 16px;
+  }
+
+  to {
+    translate: 0 -22px;
+  }
+}

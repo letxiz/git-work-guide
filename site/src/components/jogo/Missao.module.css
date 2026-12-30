@@ -1,0 +1,138 @@
+.missao h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.historia {
+  margin: 8px 0 20px;
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+
+.missao li {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 20px;
+}
+
+.missao li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 0;
+  left: 15px;
+  border-left: 4px dotted #4f637d;
+}
+
+.marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #4f637d;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.missao li > div {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.missao li[data-estado='depois'] {
+  color: var(--texto-dica);
+}
+
+.missao li[data-estado='feito'] .marca {
+  border-color: var(--luz);
+  color: var(--luz);
+}
+
+.missao li[data-estado='agora'] .marca {
+  border-color: #fff;
+  background: var(--luz);
+  color: var(--luz-texto);
+}
+
+.missao li[data-estado='agora'] strong {
+  font-size: 1.12rem;
+}
+
+.missao li p {
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+.missao li .rotulo {
+  margin-top: 10px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.comando {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 2px solid var(--luz);
+  border-radius: var(--raio);
+  background: #08121b;
+  color: var(--luz);
+  text-align: left;
+}
+
+.comando:hover {
+  background: #243242;
+}
+
+.comando code,
+.dica code {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pedir {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dica {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--raio);
+  background: #243242;
+}
+
+.dica svg,
+.dica code {
+  color: var(--luz);
+}
+
+.livre {
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+/* Sem ordem, não há linha ligando um objetivo ao outro. */
+.missao [data-livre='true'] li::before {
+  display: none;
+}
+
+.missao [data-livre='true'] li[data-estado='agora'] .marca {
+  border-color: #9cb1c9;
+  background: none;
+}
