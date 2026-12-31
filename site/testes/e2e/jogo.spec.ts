@@ -45,6 +45,19 @@ test('passa de uma fase para a outra e guarda as estrelas', async ({ page }) => 
   ).toBeVisible()
 })
 
+test('vai para a próxima fase e volta sem passar pelo mapa', async ({ page }) => {
+  await page.goto(`/fase/${fases[0]!.id}`)
+  const vizinhas = page.getByRole('navigation', { name: 'Fases' })
+  const titulo = page.getByRole('heading', { level: 1 })
+  await expect(vizinhas.getByRole('link', { name: 'Anterior' })).toHaveCount(0)
+  await vizinhas.getByRole('link', { name: 'Próxima' }).click()
+  await expect(titulo).toHaveText(fases[1]!.titulo)
+  await vizinhas.getByRole('link', { name: 'Próxima' }).click()
+  await expect(titulo).toHaveText(fases[2]!.titulo)
+  await vizinhas.getByRole('link', { name: 'Anterior' }).click()
+  await expect(titulo).toHaveText(fases[1]!.titulo)
+})
+
 test('preenche o comando ensinado', async ({ page }) => {
   await page.goto('/fase/primeira-versao')
   await page.getByRole('button', { name: 'git init' }).click()

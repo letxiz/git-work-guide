@@ -11,6 +11,12 @@ export const fases: Fase[] = [...facil, ...intermediario, ...dificil]
 
 export const fasesDoModo = (modo: Modo) => fases.filter((f) => f.modo === modo)
 
+/** A fase de antes, na mesma expedição. */
+export function faseAnterior(fase: Fase): Fase | undefined {
+  const lista = fasesDoModo(fase.modo)
+  return lista[lista.indexOf(fase) - 1]
+}
+
 /** A próxima fase da mesma expedição. */
 export function faseSeguinte(fase: Fase): Fase | undefined {
   const lista = fasesDoModo(fase.modo)
