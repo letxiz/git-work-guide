@@ -1,0 +1,88 @@
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--topo);
+  box-shadow: 0 4px 0 var(--topo-lateral);
+  color: #fff;
+}
+
+.topo :focus-visible {
+  outline-color: #fff;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--altura-topo);
+  padding: 0 max(24px, calc(50% - 680px));
+}
+
+.nome {
+  font-family: var(--fonte-titulo);
+  margin-right: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nome span {
+  color: var(--luz);
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--raio);
+}
+
+.icone:hover {
+  background: var(--topo-campo);
+}
+
+.pular {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1;
+  padding: 10px 16px;
+  border-radius: var(--raio);
+  background: #fff;
+  color: #0c1927;
+  font-weight: 700;
+}
+
+.pular:focus {
+  top: 14px;
+}
+
+@media (max-width: 1140px) {
+  .barra {
+    gap: 4px;
+    padding: 0 12px 0 20px;
+  }
+
+  .nome {
+    margin-right: auto;
+    font-size: 1rem;
+  }
+
+  .barra > .github {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .barra {
+    gap: 0;
+    padding: 0 8px 0 16px;
+  }
+
+  .nome {
+    font-size: 0.9rem;
+  }
+}
