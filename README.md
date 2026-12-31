@@ -64,6 +64,10 @@ git clone https://github.com/letxiz/git-work-guide.git
 2. Entre na pasta com `cd git-work-guide` e acesse o assunto que deseja consultar.
 3. Leia os exemplos e aplique os comandos no seu fluxo de trabalho.
 
+## O site
+
+O guia também é um jogo no navegador: você desce de submarino até o fundo do mar, digitando comandos de Git em um terminal simulado. O código fica na pasta [site](site/README.md), que explica como abrir no seu computador.
+
 ## Público-alvo
 
 Este projeto é destinado a desenvolvedores iniciantes, estudantes, equipes de desenvolvimento e qualquer pessoa que utilize Git no dia a dia.

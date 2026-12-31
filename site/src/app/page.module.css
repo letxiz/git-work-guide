@@ -1,0 +1,273 @@
+/* ---------- superfície */
+.superficie {
+  --ceu-alto: #f3f3f1;
+  --ceu-baixo: #b1cbe7;
+  --astro: #ffffff;
+  --mar: #3c7dc3;
+  --onda-1: #8ab1db;
+  --onda-2: #6397cf;
+
+  position: relative;
+  overflow: hidden;
+  min-height: min(760px, calc(100dvh - var(--altura-topo)));
+  padding: clamp(48px, 9vh, 104px) 24px 240px;
+  background: linear-gradient(var(--ceu-alto), var(--ceu-baixo) 78%);
+}
+
+:global([data-tema='escuro']) .superficie {
+  --ceu-alto: #0b1018;
+  --ceu-baixo: #304469;
+  --astro: #e6e7e4;
+  --mar: #244b75;
+  --onda-1: #405b8c;
+  --onda-2: #30649c;
+}
+
+.astro {
+  position: absolute;
+  top: 60px;
+  right: max(6vw, calc(50% - 540px));
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--astro);
+}
+
+.chamada {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.chamada h1 {
+  max-width: 13ch;
+  font-size: clamp(2.1rem, 1rem + 4.4vw, 4.3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.chamada p {
+  max-width: 50ch;
+  margin-top: 20px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin-top: 30px;
+}
+
+.submarino {
+  position: absolute;
+  right: max(-20px, calc(50% - 660px));
+  bottom: 62px;
+  z-index: 1;
+  width: clamp(330px, 44vw, 640px);
+}
+
+.ondas {
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+}
+
+.ondas svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 130px;
+}
+
+.ondas svg:nth-child(1) {
+  bottom: 26px;
+  fill: var(--onda-1);
+}
+
+.ondas svg:nth-child(2) {
+  bottom: 12px;
+  left: -36%;
+  fill: var(--onda-2);
+}
+
+/* A última onda passa na frente do submarino. */
+.ondas svg:nth-child(3) {
+  bottom: -1px;
+  left: -14%;
+  height: 104px;
+  fill: var(--mar);
+}
+
+.ondas {
+  z-index: 1;
+}
+
+/* ---------- água */
+.agua {
+  position: relative;
+  overflow: clip;
+  padding: 72px 24px 0;
+  background: linear-gradient(#3c7dc3, #30649c 5%, #244b75 24%, #18324e 48%, #0c1927 74%, #08121b);
+}
+
+:global([data-tema='escuro']) .agua {
+  background: linear-gradient(#244b75, #18324e 34%, #0c1927 70%, #08121b);
+}
+
+.titulo {
+  max-width: 1120px;
+  margin: 0 auto 32px;
+}
+
+.titulo h2,
+.leito h2 {
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.titulo p {
+  max-width: 58ch;
+  margin-top: 14px;
+  font-size: 1.1rem;
+}
+
+.titulo fieldset {
+  margin: 32px 0 56px;
+}
+
+.fundo {
+  position: relative;
+  left: -24px;
+  display: block;
+  width: calc(100% + 48px);
+  height: 220px;
+  margin-top: -20px;
+}
+
+/* ---------- leito */
+.leito {
+  padding: 40px 24px 96px;
+  background: #0c1927;
+}
+
+.leito > div {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.leito > div + div {
+  margin-top: 88px;
+}
+
+.ajudas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.ajudas a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  border: 2px solid #4f637d;
+  border-radius: var(--raio);
+  background: #18324e;
+  color: #e0e5eb;
+  box-shadow: 0 6px 0 #08121b;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.ajudas a:hover {
+  transform: translateY(-3px);
+  border-color: var(--luz);
+  box-shadow: 0 9px 0 #08121b;
+}
+
+.ajudas strong {
+  color: #fff;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+}
+
+.ajudas svg {
+  color: var(--luz);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .submarino {
+    animation: boiar 5s ease-in-out infinite alternate;
+  }
+
+  .ondas svg {
+    animation: ondular 9s ease-in-out infinite alternate;
+  }
+
+  .ondas svg:nth-child(2) {
+    animation-duration: 7s;
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes boiar {
+  from {
+    translate: 0 -8px;
+    rotate: -2.5deg;
+  }
+
+  to {
+    translate: 0 10px;
+    rotate: 2deg;
+  }
+}
+
+@keyframes ondular {
+  from {
+    translate: 0;
+  }
+
+  to {
+    translate: -11%;
+  }
+}
+
+@media (max-width: 860px) {
+  .superficie {
+    padding: 36px 20px 270px;
+  }
+
+  .astro {
+    top: 20px;
+    right: -46px;
+    width: 116px;
+    height: 116px;
+  }
+
+  .submarino {
+    right: -30px;
+    width: 330px;
+  }
+
+  .agua {
+    padding: 56px 20px 0;
+  }
+
+  .leito {
+    padding: 32px 20px 72px;
+  }
+
+  .ajudas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
