@@ -201,6 +201,26 @@ describe('git em miniatura', () => {
     expect('senha.txt' in rodar(comIgnorado, 'git add .').preparo).toBe(false)
   })
 
+  it.each(['$ git init', '> git init', 'C:\\Users\\Ana> git init', 'PS C:\\Users\\Ana> git init'])(
+    'avisa para não copiar o começo da linha: %s',
+    (texto) => {
+      const r = executar(repositorioVazio(), texto)
+      expect(r.ok).toBe(false)
+      expect(r.explicacao).toMatch(/Não copie.*Digite só: git init$/)
+    }
+  )
+
+  it('responde a qualquer nome, até os que o JavaScript já usa', () => {
+    for (const nome of ['constructor', 'toString', '__proto__', 'origin/constructor', 'toString~1']) {
+      for (const c of ['switch', 'switch -c', 'add', 'branch', 'merge', 'reset', 'restore', 'show', 'rm']) {
+        const r = executar(base(), `git ${c} ${nome}`)
+        expect(r.ok, `${c} ${nome}`).toBe(false)
+        expect(r.explicacao).toContain(nome)
+      }
+    }
+    expect(executar(escrever(base(), 'dois'), 'git commit -am constructor').ok).toBe(true)
+  })
+
   it('entende aspas retas e curvas', () => {
     expect(separar('git commit -m “olá mar”')).toEqual(['git', 'commit', '-m', 'olá mar'])
     expect(separar('git commit -m "aberta')).toBeNull()

@@ -66,6 +66,23 @@ describe('busca no guia', () => {
     expect(buscarNoGuia(itens, '  ')).toEqual([])
   })
 
+  it.each([
+    'fatal: not a git repository',
+    'fatal: not a git repository (or any of the parent directories): .git',
+    "error: failed to push some refs to 'https://github.com/maria/bolo.git'",
+    'subir'
+  ])('acha no guia: %s', async (consulta) => {
+    const achados = buscarNoGuia(await criarIndiceDaBusca(), consulta)
+    expect(achados.length).toBeGreaterThan(0)
+    if (consulta.includes('repository')) {
+      expect(trecho(achados[0]!.texto, consulta)).toContain('not a git repository')
+    }
+  })
+
+  it('não inventa resultado para uma busca sem sentido', async () => {
+    expect(buscarNoGuia(await criarIndiceDaBusca(), 'xyz qwe')).toEqual([])
+  })
+
   it('não deixa uma página ocupar a lista inteira', () => {
     const secoes = ['', '1', '2', '3'].map((secao) => ({
       pagina: 'Merge',

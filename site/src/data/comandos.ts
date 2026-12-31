@@ -183,6 +183,14 @@ const lista: Record<string, Linha[]> = {
       'tirar remover staging'
     ],
     [
+      'Tirar um arquivo do Git',
+      'O Git para de acompanhar o arquivo, mas ele continua no seu computador.',
+      'git rm --cached <arquivo>',
+      'atencao',
+      '/guia/getting-started/gitignore',
+      'apagar ignorar senha rastrear'
+    ],
+    [
       'Guardar minhas mudanças para depois',
       'Tira as mudanças da frente sem criar uma versão. Arquivos novos ficam de fora.',
       'git stash',
@@ -212,7 +220,7 @@ const lista: Record<string, Linha[]> = {
       'git reset --soft HEAD~1',
       'atencao',
       '/guia/undo-changes/git-reset',
-      'voltar versão'
+      'voltar atrás versão'
     ],
     [
       'Desfazer algo que já enviei',
@@ -220,7 +228,7 @@ const lista: Record<string, Linha[]> = {
       'git revert <commit>',
       'seguro',
       '/guia/undo-changes/git-revert',
-      'reverter push voltar'
+      'reverter push voltar atrás'
     ],
     [
       'Jogar fora o que mudei em um arquivo',
@@ -228,7 +236,7 @@ const lista: Record<string, Linha[]> = {
       'git restore <arquivo>',
       'perigo',
       '/guia/undo-changes/git-restore',
-      'descartar alterações voltar'
+      'descartar alterações voltar atrás'
     ],
     [
       'Jogar fora o último commit e as mudanças',
@@ -236,7 +244,7 @@ const lista: Record<string, Linha[]> = {
       'git reset --hard HEAD~1',
       'perigo',
       '/guia/undo-changes/git-reset',
-      'descartar apagar voltar'
+      'descartar apagar voltar atrás'
     ]
   ]
 }

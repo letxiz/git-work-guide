@@ -38,6 +38,11 @@
   line-height: 1.25;
 }
 
+.vizinhas {
+  display: flex;
+  gap: 10px;
+}
+
 .progresso {
   display: block;
   appearance: none;
@@ -77,5 +82,14 @@
 
   .topo {
     justify-content: space-between;
+  }
+
+  .vizinhas {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .vizinhas a {
+    flex: 1;
   }
 }
