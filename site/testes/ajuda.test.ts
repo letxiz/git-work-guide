@@ -59,6 +59,17 @@ describe('busca de comandos', () => {
     expect(filtrarComandos(comandos, 'subir').map((c) => c.comando)).toContain('git push')
     expect(filtrarComandos(comandos, 'xyz')).toEqual([])
   })
+
+  it.each([
+    ['voltar atrás', 'git reset --soft HEAD~1'],
+    ['mudar de branch', 'git switch <branch>'],
+    ['trocar de branch', 'git switch <branch>'],
+    ['apagar arquivo', 'git rm --cached <arquivo>'],
+    ['como salvar', 'git commit -m "mensagem"'],
+    ['quero apagar uma branch', 'git branch -d <branch>']
+  ])('entende o pedido "%s"', (pedido, comando) => {
+    expect(filtrarComandos(comandos, pedido).map((c) => c.comando)).toContain(comando)
+  })
 })
 
 describe('preencher comandos', () => {

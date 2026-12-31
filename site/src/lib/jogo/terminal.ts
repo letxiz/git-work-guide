@@ -749,6 +749,12 @@ const comandosDoGit: Record<string, Comando> = {
   reflog
 }
 
+/** O começo da linha que os sites mostram antes do comando: "$ git init" ou "C:\\pasta> git init". */
+const COPIADO = /^(?:\$|>|PS [^>]*>|[a-z]:\\[^>]*>)\s*((?:git|ls|cat|ajuda)\b.*)$/i
+
+/** Nomes que já existem em todo objeto do JavaScript, como "constructor", e confundiriam o treino. */
+const reservado = (palavra: string) => palavra.replace(/^origin\//, '').replace(/(~\d*|\^)$/, '') in {}
+
 const ajuda: Comando = (repo) =>
   certo(
     repo,
@@ -759,9 +765,20 @@ const ajuda: Comando = (repo) =>
   )
 
 export function executar(repo: Repositorio, texto: string): Resposta {
+  const copiado = COPIADO.exec(texto.trim())?.[1]
+  if (copiado)
+    return erro(
+      repo,
+      [],
+      `Não copie o começo da linha. O sinal ${texto.trim().startsWith('$') ? '$' : '>'} só mostra onde o comando começa. Digite só: ${copiado}`
+    )
+
   const palavras = separar(texto)
   if (!palavras) return erro(repo, [], 'Faltou fechar as aspas.')
   const [programa = '', nome, ...args] = palavras
+  // No commit, a palavra é só a mensagem e não atrapalha.
+  const proibida = nome === 'commit' ? undefined : palavras.find(reservado)
+  if (proibida) return erro(repo, [], `O treino não aceita o nome “${proibida}”. Escolha outro.`)
 
   if (programa === 'ajuda' || programa === 'help') return ajuda(repo, [])
   if (programa === 'ls')
