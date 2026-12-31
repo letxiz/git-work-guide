@@ -6,12 +6,12 @@ O Git Work Guide é um jogo no navegador: você desce de submarino até o fundo 
 
 ## Como abrir no seu computador
 
-Com o [Node.js](https://nodejs.org/) 22 ou mais novo:
+Com o [Node.js](https://nodejs.org/) 22 ou mais novo e o [pnpm](https://pnpm.io/pt/installation):
 
 ```bash
 cd site
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Depois, abra [localhost:3000](http://localhost:3000).
@@ -40,10 +40,10 @@ Depois, abra [localhost:3000](http://localhost:3000).
 ## Como conferir
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
-npx playwright install chromium
-npm run build
-npm run test:e2e
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm exec playwright install chromium
+pnpm build
+pnpm test:e2e
 ```
