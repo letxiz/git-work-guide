@@ -1,0 +1,36 @@
+.painel {
+  display: grid;
+  grid-template-columns: minmax(290px, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.instrumentos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* O desenho fica em cima no computador e por último no celular, onde a missão precisa ficar perto do terminal. */
+.instrumentos > :last-child {
+  order: -1;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1100px) {
+  .painel,
+  .instrumentos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .instrumentos > :last-child {
+    order: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .painel,
+  .instrumentos {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,20 @@
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.seguro {
+  color: var(--seguro);
+}
+
+.atencao {
+  color: var(--atencao);
+}
+
+.perigo {
+  color: var(--perigo);
+}

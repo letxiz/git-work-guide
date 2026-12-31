@@ -6,6 +6,7 @@
   "author": "Leticia Alves (https://github.com/letxiz)",
   "license": "MIT",
   "repository": "github:letxiz/git-work-guide",
+  "packageManager": "pnpm@12.14.0",
   "engines": {
     "node": ">=22"
   },

@@ -1,0 +1,103 @@
+.modos {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modos label {
+  position: relative;
+  cursor: pointer;
+}
+
+/* O círculo do navegador some, mas o teclado e o leitor de tela continuam usando o campo. */
+.modos input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.modos label:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.modos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.modos legend {
+  margin-bottom: 14px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.modos label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 7px;
+  padding: 18px 20px;
+  border: 3px solid #7b97b7;
+  border-radius: 16px;
+  background: #18324e;
+  box-shadow: 0 7px 0 #08121b;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.modos label:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 #08121b;
+}
+
+.modos label:has(:checked) {
+  transform: translateY(4px);
+  border-color: var(--luz);
+  background: #08121b;
+  box-shadow: 0 3px 0 var(--luz);
+}
+
+.modos strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+}
+
+.nome {
+  align-self: flex-start;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #304469;
+  font-weight: 700;
+}
+
+.modos label:has(:checked) .nome {
+  background: var(--luz);
+  color: var(--luz-texto);
+}
+
+.placar {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 600;
+}
+
+.placar span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--luz);
+}
+
+@media (max-width: 760px) {
+  .modos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

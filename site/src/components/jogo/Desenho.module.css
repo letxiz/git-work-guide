@@ -1,0 +1,109 @@
+.vazio {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  padding: 24px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.rolagem {
+  overflow-x: auto;
+  background-image: radial-gradient(#243242 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  scrollbar-color: #4f637d transparent;
+}
+
+.rolagem svg {
+  display: block;
+}
+
+.linha {
+  fill: none;
+  stroke: #bdcbdb;
+  stroke-width: 6;
+}
+
+.linha[data-faixa='1'] {
+  stroke: #6397cf;
+}
+
+.linha[data-faixa='2'] {
+  stroke: #8f9fd0;
+}
+
+.commit circle {
+  fill: #bdcbdb;
+}
+
+.commit[data-faixa='1'] circle {
+  fill: #6397cf;
+}
+
+.commit[data-faixa='2'] circle {
+  fill: #8f9fd0;
+}
+
+.commit circle.centro {
+  fill: #0c1927;
+}
+
+.commit text {
+  fill: #e0e5eb;
+  font-family: var(--fonte-codigo);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.etiqueta {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.etiqueta rect {
+  fill: #304469;
+}
+
+.etiqueta text {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.etiqueta[data-tipo='atual'] rect {
+  fill: var(--luz);
+}
+
+.etiqueta[data-tipo='atual'] text {
+  fill: var(--luz-texto);
+}
+
+.etiqueta[data-tipo='github'] rect {
+  fill: #0c1927;
+  stroke: #9cb1c9;
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .commit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: surgir 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.5);
+  }
+
+  .linha {
+    animation: aparecer 0.4s;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

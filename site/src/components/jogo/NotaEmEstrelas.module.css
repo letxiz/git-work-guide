@@ -1,0 +1,5 @@
+.nota {
+  display: inline-flex;
+  gap: 4px;
+  color: var(--luz);
+}

@@ -1,0 +1,247 @@
+.mapa {
+  --linha: 216px;
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.mapa li {
+  position: relative;
+  height: var(--linha);
+}
+
+.cabo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(var(--linha) * var(--fases));
+}
+
+.cabo path {
+  fill: none;
+  stroke: #7b97b7;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 14;
+}
+
+.mapa a {
+  position: absolute;
+  top: 50%;
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  transform: translate(-44px, -50%);
+}
+
+.mapa [data-lado='esquerda'] a {
+  right: calc(100% - var(--x));
+  left: auto;
+  flex-direction: row-reverse;
+  transform: translate(44px, -50%);
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border: 5px solid #7b97b7;
+  border-radius: 50%;
+  background: #18324e;
+  box-shadow: 0 7px 0 #08121b;
+  font-family: var(--fonte-titulo);
+  font-size: 1.7rem;
+  font-weight: 800;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.mapa a:hover .numero {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 #08121b;
+}
+
+.mapa a:active .numero {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #08121b;
+}
+
+.mapa a[data-estado='feita'] .numero {
+  border-color: var(--luz);
+}
+
+.mapa a[data-estado='atual'] .numero {
+  border-color: #fff;
+  background: var(--luz);
+  color: var(--luz-texto);
+}
+
+.placa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 330px;
+}
+
+.placa strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mapa a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--luz);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.metros {
+  color: #d8e5f3;
+  font-family: var(--fonte-codigo);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.resumo {
+  color: #e0e5eb;
+  line-height: 1.45;
+}
+
+.chamada {
+  margin-top: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--luz);
+  color: var(--luz-texto);
+  font-weight: 700;
+}
+
+.submarino {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) - 330px);
+  width: 290px;
+  transform: translateY(-50%);
+}
+
+[data-lado='esquerda'] .submarino {
+  left: calc(var(--x) + 60px);
+}
+
+.cardume {
+  top: calc(var(--linha) * 0.9);
+  left: 4%;
+  width: 230px;
+  color: #8ab1db;
+  opacity: 0.55;
+}
+
+.baleia {
+  top: calc(var(--linha) * 3.3);
+  right: -4%;
+  width: 430px;
+  color: #365a83;
+}
+
+.aguaViva {
+  top: calc(var(--linha) * 6.2);
+  left: 74%;
+  width: 104px;
+  color: #5b7da4;
+}
+
+.lanterna {
+  top: calc(var(--linha) * 8);
+  left: 0;
+  width: 230px;
+  color: #304469;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .submarino {
+    animation: boiar 4s ease-in-out infinite alternate;
+  }
+
+  .mapa a[data-estado='atual'] .numero {
+    animation: brilhar 1.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes boiar {
+  from {
+    translate: 0 -7px;
+    rotate: -2deg;
+  }
+
+  to {
+    translate: 0 7px;
+    rotate: 2deg;
+  }
+}
+
+@keyframes brilhar {
+  from {
+    outline: 0 solid rgb(243 189 107 / 50%);
+  }
+
+  to {
+    outline: 14px solid rgb(243 189 107 / 14%);
+  }
+}
+
+@media (max-width: 1000px) {
+  .submarino {
+    display: none;
+  }
+}
+
+/* No celular, o cabo desce reto pela esquerda. */
+@media (max-width: 760px) {
+  .mapa {
+    --linha: 196px;
+  }
+
+  .mapa a,
+  .mapa [data-lado='esquerda'] a {
+    right: 0;
+    left: 0;
+    flex-direction: row;
+    gap: 18px;
+    transform: translateY(-50%);
+  }
+
+  .numero {
+    width: 68px;
+    height: 68px;
+    font-size: 1.3rem;
+  }
+
+  .placa {
+    width: auto;
+  }
+
+  .placa strong {
+    font-size: 0.98rem;
+  }
+
+  .cabo {
+    left: 34px;
+    width: 0;
+    border-left: 5px dotted #7b97b7;
+    translate: -2px 0;
+  }
+
+  .cardume,
+  .baleia,
+  .aguaViva,
+  .lanterna {
+    opacity: 0.16;
+  }
+}

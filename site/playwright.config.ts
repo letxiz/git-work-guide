@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const url = 'http://localhost:3100'
-// Para usar um navegador já instalado: PLAYWRIGHT_CHANNEL=msedge npm run test:e2e
+// Para usar um navegador já instalado: PLAYWRIGHT_CHANNEL=msedge pnpm test:e2e
 const channel = process.env.PLAYWRIGHT_CHANNEL
 
 export default defineConfig({
@@ -15,5 +15,5 @@ export default defineConfig({
     { name: 'computador', use: { ...devices['Desktop Chrome'], channel } },
     { name: 'celular', use: { ...devices['Pixel 7'], channel } }
   ],
-  webServer: { command: 'npm run start -- --port 3100', url, reuseExistingServer: !process.env.CI }
+  webServer: { command: 'pnpm start --port 3100', url, reuseExistingServer: !process.env.CI }
 })

@@ -1,0 +1,65 @@
+.montador {
+  margin-top: 14px;
+}
+
+.pecas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin-top: 10px;
+}
+
+.pecas button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid #9cb1c9;
+  border-radius: 10px;
+  background: #304469;
+  box-shadow: 0 4px 0 #08121b;
+  font-family: var(--fonte-codigo);
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.pecas button:hover:enabled {
+  border-color: var(--luz);
+}
+
+.pecas button:active:enabled {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.pecas button:disabled {
+  border-style: dashed;
+  border-color: #4f637d;
+  background: none;
+  box-shadow: none;
+  color: #a1b0c4;
+}
+
+.montado {
+  display: block;
+  min-height: 48px;
+  margin: 16px 0 12px;
+  padding: 11px 14px;
+  border: 2px solid var(--luz);
+  border-radius: var(--raio);
+  background: #08121b;
+  color: var(--luz);
+  font-family: var(--fonte-codigo);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.acoes button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
