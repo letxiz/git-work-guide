@@ -65,6 +65,12 @@ export const conquistas: Conquista[] = [
     ganhou: (p) => fases.filter((f) => f.tipo === 'terminal' && p[f.id] === 3).length >= 3
   },
   {
+    id: 'detetive',
+    nome: 'Detetive do histórico',
+    como: 'Descubra quem mexeu no oxigênio',
+    ganhou: (p) => !!p.oxigenio
+  },
+  {
     id: 'facil',
     nome: 'Primeiro mergulho',
     como: 'Termine o modo fácil',
@@ -75,6 +81,12 @@ export const conquistas: Conquista[] = [
     nome: 'Chef do recife',
     como: 'Termine o modo intermediário',
     ganhou: (p) => acabou(p, 'intermediario')
+  },
+  {
+    id: 'dificil',
+    nome: 'Estação salva',
+    como: 'Termine o modo difícil',
+    ganhou: (p) => acabou(p, 'dificil')
   },
   {
     id: 'perfeito',
